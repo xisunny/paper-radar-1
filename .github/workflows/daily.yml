@@ -3,7 +3,7 @@ name: paper-radar daily
 on:
   # UTC. 修改时把同一 cron 写入 config.yaml 的 schedule.cron。
   schedule:
-    - cron: "30 0 * * 1"   # 00:30 UTC = 北京时间 08:30（GitHub 定时可能延迟 5-30 分钟）
+    - cron: "30 0 * * *"   # 00:30 UTC = 北京时间 08:30 每天（GitHub 定时可能延迟 5-30 分钟）
   workflow_dispatch:
     inputs:
       days:

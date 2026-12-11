@@ -9,7 +9,7 @@ report_dir: reports
 dedup_fuzzy: 0.93           # 标题模糊去重阈值
 
 schedule:
-  cron: "30 0 * * 1"
+  cron: "30 0 * * *"
   auto_lookback: true
   min_lookback_days: 3
   max_lookback_days: 14
