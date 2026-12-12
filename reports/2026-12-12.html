@@ -1,0 +1,158 @@
+<!doctype html><meta charset='utf-8'><title>Paper Radar 2026-12-12</title><body style='max-width:900px;margin:auto;font-family:sans-serif;line-height:1.6'><h1>📡 Paper Radar 日报 2026-12-12</h1>
+<blockquote>
+<p>来源召回：{'arxiv': 374, 'openalex': 377, '期刊:T-ITS': 0, '期刊:T-IV': 0, '期刊:RA-L': 0, '期刊:T-RO': 0, '期刊:IJRR': 7, '期刊:TVT': 0, '期刊:TCST': 0, '期刊:T-MECH': 0, '期刊:Automatica': 20, '期刊:VSD': 7, '期刊:CEP': 14, '期刊:Transportation Research Part C': 15, '期刊:COMMTR': 0, '期刊:IEEE OJCSYS': 0, '期刊:Journal of Field Robotics': 3, '期刊:IEEE Transactions on Field Robotics': 0, '期刊:Annual Reviews in Control': 0, '期刊:机械工程学报': 0, '期刊:汽车工程': 0, '期刊:中国公路学报': 0, '期刊:兵工学报': 0, '期刊:自动化学报': 0, '期刊:北京理工大学学报': 0, 'journals': 66, 'semantic_scholar': 37, 'RSS:中国公路学报': 0, 'rss': 0, 'deepseek_search': 101, 'citations': 5}　→ 去重后 639　→ 嵌入预筛 40　→ 推送 12　|　嵌入: tfidf　评分: LLM(deepseek-flash)</p>
+</blockquote>
+<p>基础检索范围：2026-12-09 至 2026-12-12。</p>
+<h2>运动规划（4）</h2>
+<h3>1. <a href="https://arxiv.org/abs/2604.01259">Bench2Drive-VL: Benchmarks for Closed-Loop Autonomous Driving with Vision-Language Models</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-01-01　|　来源：deepseek_search</li>
+<li>作者：Xiaosong Jia, Yuqian Shao, Zhenjie Yang, Qifeng Li, Zhiyuan Zhang, Junchi Yan</li>
+<li><strong>综合分 6.9</strong>　嵌入相关 0.38　质量 0.30　LLM: 相关9 新颖7 实验8 入门6</li>
+<li>刊会: Pattern Analysis and Machine Intelligence；实验关键词: carla, bench2drive, closed-loop, open source</li>
+<li>📝 TL;DR：面向VLM自动驾驶评测，论文指出已有VLM4AD基准多为开环静态问答，难以评估累积误差和分布外状态；提出Bench2Drive-VL，将VLM接入CARLA闭环环境，包含自动生成行为相关问答的DriveCommenter、统一接口、可配置图式思维链推理控制框架和完整开发生态。该基准可让现代VLM与传统智能体在闭环中直接比较，并覆盖严重偏航和越野偏离等场景。</li>
+<li>💡 理由：与plan_vlm_scene_behavior高度匹配：VLM理解驾驶场景并在闭环中执行推理/控制，评测场景到行为与轨迹能力；偏基准与接口而非新规划算法。</li>
+<li><a href="https://arxiv.org/pdf/2604.01259">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2604.01259">arXiv</a> · <a href="https://doi.org/10.1109/tpami.2026.3761762">DOI</a></li>
+<li>摘要：With the rise of vision-language models (VLM), their application for autonomous driving (VLM4AD) has gained significant attention. Meanwhile, in autonomous driving, closed-loop evaluation has become widely recognized as a more reliable validation method than open-loop evaluation, as it can evaluate the performance of the model under cumulative errors and out-of-distribution inputs. However, existing VLM4AD benchmarks evaluate the model`s scene understanding ability under open-loop, i.e., via static question-answer (QA) dataset. This kind of evaluation fails to assess the VLMs performance under…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2604.01259</code> / <code>dislike</code></li>
+</ul>
+<h3>2. <a href="https://arxiv.org/abs/2608.12854">BrainWAM: Action-Space Coordination of Semantic Priors and Predictive Dynamics for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-08-13　|　来源：deepseek_search</li>
+<li>作者：Bing Zhan, Shuyao Shang, Shuo Lu, Yuan Xu, Zhao Wang, Yida Wang 等</li>
+<li><strong>综合分 6.5</strong>　嵌入相关 0.26　质量 0.08　LLM: 相关9 新颖8 实验8 入门4</li>
+<li>实验关键词: navsim；作者最高 h-index: 22</li>
+<li>📝 TL;DR：BrainWAM 针对自动驾驶需同时满足语义约束与预测动力学，而 VLA 偏语义、世界动作模型偏未来预测的问题，提出结构化动作空间协调框架。它将语义推理与预测世界建模拆成两条面向动作的通路，在紧凑动作表示层对齐，并采用视频与动作解耦去噪的异步整流流推理降低时延。方法在 NAVSIM v1/v2 上分别达到 89.5 PDMS 与 89.6 EPDMS，持续优于仅 VLA 或仅 WAM 方法；摘要指出朴素 token 级联合注意力会因语义捷径压制预测动力学。</li>
+<li>💡 理由：与 plan_vlm_scene_behavior 匹配，属于 VLA/世界模型端到端驾驶规划，并明确处理语义先验与预测动力学的融合；NAVSIM 量化对比和注意力错配分析值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2608.12854">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2608.12854">arXiv</a></li>
+<li>摘要：Autonomous driving requires planning under both semantic constraints and predictive dynamics. Existing end-to-end driving approaches, however, typically emphasize only one side of this requirement: Vision-Language-Action (VLA) models exploit VLM priors for semantic reasoning, while World Action Models (WAMs) provide future-aware prediction through generative world modeling. This naturally motivates a unified planner that can leverage both semantic priors and predictive dynamics. However, we find that a naive combination through joint token-level attention suffers from an attention-allocation m…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2608.12854</code> / <code>dislike</code></li>
+</ul>
+<h3>3. <a href="https://arxiv.org/abs/2612.15210">GeoAuto: Output-Level Geometry Supervision for Driving VLAs</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-09　|　来源：arxiv, openalex, deepseek_search</li>
+<li>作者：Feng Qiao, Wei Liu, Mingdian Liu, Chongruo Wu, Chenxi Lin, Qirui Wu 等</li>
+<li><strong>综合分 6.5</strong>　嵌入相关 0.26　质量 0.04　LLM: 相关9 新颖8 实验8 入门5</li>
+<li>实验关键词: nuscenes, bench2drive, navsim；作者最高 h-index: 11</li>
+<li>📝 TL;DR：GeoAuto 研究端到端自动驾驶 VLA 模型缺乏度量三维几何的问题。方法不把 LiDAR/深度或冻结 3D 基础模型特征注入输入端或特征层，而是让 VLM 从自身视觉 token 预测度量点图，并由占用专家预测类别无关占用及场景流；训练目标离线由 LiDAR 与 3D 框构建，训练后移除几何头。消融显示输出级监督在不增加推理成本下改善规划，而输入/特征级注入虽增加 37–62% 时延和近一倍显存却未改善规划；方法在 nuScenes 无自车状态、Bench2Drive 驾驶得分和 NAVSIM PDMS 上取得对比最佳。</li>
+<li>💡 理由：与 plan_vlm_scene_behavior 高度匹配：以 VLA/VLM 直接完成场景理解到轨迹规划，并给出相机-only 规划基准结果；输出级几何监督与去除几何头的设计值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2612.15210">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.15210">arXiv</a> · <a href="https://doi.org/10.48550/arxiv.2612.15210">DOI</a></li>
+<li>摘要：Vision-Language-Action (VLA) models bring the world knowledge of vision-language models (VLMs) to end-to-end autonomous driving, but they are pre-trained on 2D image-text alignment and encode little metric 3D structure. Existing methods provide geometry to the VLM either at the input level, as LiDAR or estimated depth, or at the feature level, as the features of a frozen 3D foundation model. However, they share two drawbacks: the VLM receives geometry instead of learning it, and the external geometry source remains in the inference loop. GeoAuto instead supervises geometry at the output level:…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.15210</code> / <code>dislike</code></li>
+</ul>
+<h3>4. <a href="https://doi.org/10.21203/rs.3.rs-10926683/v1">Foundation Models and Agentic AI for Autonomous Driving: A Systematic Review</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：　|　来源：citations</li>
+<li>作者：A. Srinivaas, F. JeswinK, L. Ramasamy, G. Raju, Rajesh Kumar Dhanaraj, S. Urooj</li>
+<li><strong>综合分 5.6</strong>　嵌入相关 0.64　质量 0.12　LLM: 相关7 新颖5 实验6 入门8</li>
+<li>作者最高 h-index: 34</li>
+<li>📝 TL;DR：本文系统综述基础模型与agentic AI在自动驾驶中的应用，梳理LLM、VLM与VLA如何替代或增强传统感知—规划—控制流水线，并强调多模态感知与上下文推理的结合。作为综述，其贡献在分类与趋势总结，而非提出新算法；摘要未给出纳入文献数量、检索协议或量化对比结果。适合作为LLM/VLM驱动自动驾驶规划方向的入门背景，但具体行为基元库增量扩展仍需查阅其章节。</li>
+<li>💡 理由：系统综述覆盖LLM/VLM/VLA与agentic AI在自动驾驶中的感知—规划—控制，但摘要未聚焦行为基元库的增量扩展，属广泛背景参考而非精确匹配。</li>
+<li><a href="https://www.researchsquare.com/article/rs-10926683/latest.pdf">PDF</a> · <a href="https://doi.org/10.21203/rs.3.rs-10926683/v1">DOI</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：Autonomous driving has advanced considerably with the adoption of foundation models, particularly Large Language Models (LLMs), Vision-Language Models (VLMs), and Vision-Language-Action (VLA) systems. Unlike conventional perception – planning – control pipelines, these models combine multimodal perception with contextual reasoning and</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.21203/rs.3.rs-10926683/v1</code> / <code>dislike</code></li>
+</ul>
+<h2>运动控制（3）</h2>
+<h3>5. <a href="https://arxiv.org/abs/2612.15086">Spatial Horizon LPV-MPC for High Speed Autonomous Trajectory Tracking with Dynamic Load Transfer</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-09　|　来源：arxiv, openalex, deepseek_search</li>
+<li>作者：V. Gunashekhar, Varun Shukla, Abhimanyu Pratap Singh, Sidhartha Kumar, Soumyabrata Maiti, Husain Kanchwala</li>
+<li><strong>综合分 6.7</strong>　嵌入相关 0.25　质量 0.04　LLM: 相关10 新颖7 实验8 入门5</li>
+<li>备注: 8 Pages, 2 Figures. Accepted for publication in conference proceedings of ASTRA 2026, IIST, Thiruvananthapuram, India；作者最高 h-index: 11</li>
+<li>📝 TL;DR：该文研究高速自动驾驶轨迹跟踪在操控极限附近对模型精度与实时性的双重需求：运动学 MPC 在 4 m/s 以上退化，非线性 MPC 又难以满足 50 Hz 嵌入式控制。作者提出空间视域 LPV-MPC，根据纵向加速度调度载荷相关轮胎侧偏刚度，保持凸 QP，并以弧长参数化预测视域消除时间错配和曲率索引跳变。在 F1TENTH Gym 的 14 圈、97 s 验证中，峰值 7.73 m/s 下平均横向误差 2.55 cm，SQP-RTI 平均求解 0.81 ms（占 20 ms 预算 4.1%），无硬约束违反。</li>
+<li>💡 理由：与 ctrl_mpc 高度匹配：面向高速自动驾驶轨迹跟踪的 LPV-MPC，含轮胎刚度调度、空间视域和嵌入式实时性验证；量化结果完整，适合精读其建模与部署细节。</li>
+<li><a href="https://arxiv.org/pdf/2612.15086">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.15086">arXiv</a> · <a href="https://doi.org/10.48550/arxiv.2612.15086">DOI</a></li>
+<li>摘要：Autonomous trajectory tracking at the handling limit simultaneously demands model fidelity and real-time capabilities. Kinematic Model Predictive control (KMPC) degrades above 4 m/s, while Nonlinear MPC (NMPC) is too slow for 50 Hz embedded control. We propose a spatial-horizon Linear Parameter-Varying MPC (LPV-MPC) that schedules load-dependent tyre cornering stiffnesses from measured longitudinal acceleration, preserving a convex QP whilst capturing dynamic tyre forces. The predictive horizon is parameterised in arc-length, eliminating temporal mis-registration and curvature-induced index-ju…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.15086</code> / <code>dislike</code></li>
+</ul>
+<h3>6. <a href="https://arxiv.org/abs/2612.14706">Data-Driven Predictive Control for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-09　|　来源：arxiv, openalex, deepseek_search</li>
+<li>作者：Julius Beerwerth, Bassam Alrifaee</li>
+<li><strong>综合分 6.5</strong>　嵌入相关 0.56　质量 0.06　LLM: 相关9 新颖6 实验7 入门6</li>
+<li>备注: 10 pages, 1 figure. Published at the 17th Uni-DAS e.V. Workshop on Driver Assistance and Automated Driving, Kloster Irse；实验关键词: closed-loop；作者最高 h-index: 17</li>
+<li>📝 TL;DR：论文研究数据驱动预测控制（DPC）在自动驾驶轨迹跟踪中的实时性与精度权衡：DPC直接利用输入—输出轨迹优化控制，无需显式状态空间模型。作者补充若干影响数值鲁棒性和闭环性能的工程设计，并在缩尺自动驾驶车辆上改变采样轨迹数量，系统考察数据集规模、跟踪精度与计算量。以已知运动学自行车模型的MPC作为基线，给出可达跟踪精度与计算时间的对照。结果表明更多数据可提升预测质量但会增大优化问题，需在实时性与精度间折中。</li>
+<li>💡 理由：直接研究数据驱动预测控制在自动驾驶轨迹跟踪中的应用，并在缩尺车辆上与运动学自行车模型MPC基线比较，契合MPC与车辆控制器部署方向；但不涉及视觉语言或场景相似度驱动参数优化。</li>
+<li><a href="https://arxiv.org/pdf/2612.14706">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.14706">arXiv</a> · <a href="https://doi.org/10.48550/arxiv.2612.14706">DOI</a></li>
+<li>摘要：Data-driven predictive control (DPC) optimises a system's behaviour directly from measured input--output trajectories without relying on an explicit state-space model. This property is attractive for autonomous driving, where accurate models can be difficult to obtain across operating conditions. In practice, however, more data improves prediction quality at the cost of a larger optimisation problem, creating a tension between tracking accuracy and real-time feasibility. We complement the standard DPC formulation with a set of practical design choices that substantially affect numerical robust…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.14706</code> / <code>dislike</code></li>
+</ul>
+<h3>7. <a href="https://doi.org/10.1016/j.jfranklin.2026.109328">Unscented H-infinite Observer-Based Robust Lateral Dynamics Control for CMAIV Under Compound Faults of Eccentricity and Demagnetization</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-01　|　来源：deepseek_search</li>
+<li>作者：Zhengchao Xie, Baochen Wang, Jincan Liu, Pak Kin Wong, Jing Bo Zhao</li>
+<li><strong>综合分 6.2</strong>　嵌入相关 0.39　质量 0.11　LLM: 相关8 新颖7 实验8 入门3</li>
+<li>作者最高 h-index: 31</li>
+<li>📝 TL;DR：针对角模块架构智能电动汽车在时变、参数不确定及轮毂电机偏心/退磁复合故障下的横向动力学控制问题，构建含范数有界不确定性的多面体模型。设计基于该模型的在线增益调度鲁棒模型预测控制，并构造无迹 H∞ 观测器估计故障下轮毂电机动态参数。进一步提出改进无差拍模型预测控制，结合观测器实现轮毂电机转矩精确跟踪。摘要未给出具体试验结果，重点在控制与观测器设计。</li>
+<li>💡 理由：以车辆横向动力学和 RMPC/DBMPC 控制器为核心，并含故障观测器，和 ctrl_mpc 高度匹配；但偏传统车辆控制与执行器故障，与自动驾驶规划接口较远。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421f4f848d228226f/10.1016/j.jfranklin.2026.109328">WebVPN</a> · <a href="https://doi.org/10.1016/j.jfranklin.2026.109328">DOI</a></li>
+<li>摘要：The lateral dynamics control of the corner module architecture intelligent electric vehicles (CMAIV) is addressed in this study, which considers time-varying characteristics, parameter uncertainty, and compound faults in in-wheel motors. First, a polytopic model accounting for norm-bounded uncertainty methodology is formulated to characterize nonlinear lateral behavior under time-varying velocity and cornering stiffness uncertainty. Second, an online gain-scheduling robust model predictive control (RMPC) algorithm based on the polytopic model is developed to ensure the robustness against param…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1016/j.jfranklin.2026.109328</code> / <code>dislike</code></li>
+</ul>
+<h2>场景生成（5）</h2>
+<h3>8. <a href="https://arxiv.org/abs/2612.01195">Joint Adversarial-Reactive Diffusion for Safety-Critical Scenario Generation</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 7.5</strong>　嵌入相关 1.00　质量 0.01　LLM: 相关9 新颖8 实验8 入门5</li>
+<li>作者最高 h-index: 4</li>
+<li>📝 TL;DR：针对现有安全关键场景生成只强调对抗行为、却缺少对应规避反应的不足，作者提出联合对抗-反应扩散模型 JARD，在指定时间片段内用角色感知采样引导联合扩散，同时生成对抗车辆机动与目标车的可行规避响应。在多个生成器对比中，JARD 在约 77% 的有效冲突中产生成功规避，且交互车辆间碰撞率最低；其生成场景令 IDM 与 Diffusion Planner 的碰撞率分别达 20.3% 和 19.0%，暴露规划器在物理可行对抗下的失效。用 JARD 场景微调规划器后，在留出的真实安全关键场景上碰撞下降且基本保持常规驾驶性能。</li>
+<li>💡 理由：研究目标正是在车辆运动学/动力学可行约束下生成对抗性安全关键交互，用于自动驾驶规划器测试与训练，与 scen_adversarial 高度吻合；联合扩散与角色感知引导是关键创新，且同时给出与扩散类场景生成的可比基线。</li>
+<li><a href="https://arxiv.org/pdf/2612.01195">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.01195">arXiv</a></li>
+<li>摘要：arXiv:2612.01195v3 (cs)
+[Submitted on 1 Dec 2026 (v1), last revised 7 Dec 2026 (this version, v3)]
+Title:Joint Adversarial-Reactive Diffusion for Safety-Critical Scenario Generation
+View a PDF of the paper titled Joint Adversarial-Reactive Diffusion for Safety-Critical Scenario Generation, by Sung-Hyun Kim and 4 other authors
+Abstract:Safety-critical scenarios are essential for evaluating and improving autonomous driving systems, yet they are scarce in real-world driving data. Existing scenario generation methods often emphasize inducing adversarial behaviors without explicitly accounting for …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.01195</code> / <code>dislike</code></li>
+</ul>
+<h3>9. <a href="https://arxiv.org/abs/2603.21104">CounterScene: Counterfactual Causal Reasoning in Generative World Models for Safety-Critical Closed-Loop Evaluation</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：2026-03-22　|　来源：deepseek_search</li>
+<li>作者：Bowen Jing, Ruiyang Hao, Haoyun Tang, Weitao Zhou, Haibao Yu</li>
+<li><strong>综合分 6.9</strong>　嵌入相关 0.66　质量 0.06　LLM: 相关9 新颖8 实验7 入门4</li>
+<li>备注: 33 pages, 11 figures；实验关键词: nuplan, nuscenes, closed-loop；作者最高 h-index: 15</li>
+<li>📝 TL;DR：论文指出既有安全关键场景生成依赖启发式对抗车选择与无结构扰动，缺乏对交互依赖的建模，导致真实感与对抗性难以兼顾，因而提出 CounterScene：在闭环生成式 BEV 世界模型中加入结构化反事实推理，先做因果对抗车识别与冲突类型分类，再用因果交互图建模智能体间动态依赖，最后对关键车施加时空调度自适应的最小反事实干预，让风险经自然交互传播。nuScenes 上长时域碰撞率由最强基线的 12.3% 提升至 22.7%，ADE 1.88 优于 2.09，并可零样本泛化到 nuPlan。</li>
+<li>💡 理由：研究对象是面向自动驾驶闭环评测的安全关键多车交互生成，以最小干预因果反事实替代强制碰撞，属于 scen_adversarial 的核心问题；生成式世界模型与世界模型驱动的场景 rollout 也接近 scen_diffusion，但对抗性与因果干预是其主贡献。</li>
+<li><a href="https://arxiv.org/pdf/2603.21104">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2603.21104">arXiv</a></li>
+<li>摘要：Generating safety-critical driving scenarios requires understanding why dangerous interactions arise, rather than merely forcing collisions. However, existing methods rely on heuristic adversarial agent selection and unstructured perturbations, lacking explicit modeling of interaction dependencies and thus exhibiting a realism--adversarial trade-off. We present CounterScene, a framework that endows closed-loop generative BEV world models with structured counterfactual reasoning for safety-critical scenario generation. Given a safe scene, CounterScene asks: what if the causally critical agent h…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2603.21104</code> / <code>dislike</code></li>
+</ul>
+<h3>10. <a href="https://arxiv.org/abs/2612.12293">RAPID: Route-Conditioned Diffusion for Controllable Motion Generation</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-08　|　来源：deepseek_search</li>
+<li>作者：Wenxing Lan, Qingquan Zhang, Jialin Liu, Bo Yuan, Huanhuan Chen, Xin Yao</li>
+<li><strong>综合分 6.8</strong>　嵌入相关 0.50　质量 0.13　LLM: 相关9 新颖7 实验8 入门5</li>
+<li>实验关键词: womd, argoverse, closed-loop；作者最高 h-index: 35</li>
+<li>📝 TL;DR：论文提出RAPID，用路线条件扩散模型生成拓扑一致且可控的多车运动，服务自动驾驶仿真测试。方法将扩散空间对齐到增量Frenet路线表示，并用轻量运动原型构造路线信息高斯先验，联合去噪所有车辆未来轨迹，条件包含场景上下文、运动历史和参考路线。在Argoverse 2与WOMD上，RAPID相对最强基线将越野率降低88%和94%，道路合规率超过99%，控制成功率0.998、生成延迟1.4 s。还展示闭环仿真与预测器定向难例生成应用，但摘要未给出交互真实性的完整量化细节。</li>
+<li>💡 理由：用路线条件扩散模型生成多车动态轨迹，面向自动驾驶仿真测试，契合扩散场景生成；同时用Frenet表示和路线先验增强拓扑与运动学可行性，但与纯车辆运动学约束生成相比更偏扩散框架。</li>
+<li><a href="https://arxiv.org/pdf/2612.12293">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.12293">arXiv</a></li>
+<li>摘要：Simulation-based testing of autonomous driving systems requires realistic, topology-aware, and controllable multi-vehicle motion generation. However, existing diffusion-based generators typically operate in Cartesian or control spaces, leaving road topology implicit and often producing map-infeasible trajectories. Furthermore, existing control mechanisms either require costly inference-time optimization and carefully designed guidance objectives or are restricted to semantic behaviors predefined during training. We propose RAPID, a route-conditioned diffusion framework for topology-consistent …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.12293</code> / <code>dislike</code></li>
+</ul>
+<h3>11. <a href="https://arxiv.org/abs/2611.22855">CaFe: Causally Faithful Conditional Traffic Scenario Generation - License: CC Zero</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 6.7</strong>　嵌入相关 0.41　质量 0.08　LLM: 相关9 新颖8 实验8 入门4</li>
+<li>实验关键词: womd, closed-loop；作者最高 h-index: 21</li>
+<li>📝 TL;DR：针对语言条件交通仿真中的“意图泄漏”问题：被指令智能体的私有语言意图会通过模型设计影响周围未指令智能体，使其在观察到实际运动前就提前反应。作者将意图泄漏形式化为不经过被指令智能体可观测运动的任何影响，并提出配对干预测试与 WOMD-PACT 基准。CaFe 通过因果忠实的条件生成抑制泄漏，同时保持仿真真实感。实验中现有条件设计使 23–83% 邻近未指令智能体发生位移，而 CaFe 消除可测泄漏且 WOSAC 真实感为 0.763。</li>
+<li>💡 理由：直接对应语言条件动态交通场景生成与多智能体闭环仿真，提出意图泄漏形式化、配对干预和基准，属于生成式场景/仿真核心方向；因果忠实与 WOSAC 指标值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2611.22855">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2611.22855">arXiv</a></li>
+<li>摘要：CaFe: Causally Faithful Conditional Traffic Scenario Generation
+Language-conditioned traffic simulation enables scalable test scenarios steered by natural language. The goal is to control selected agents while surrounding traffic reacts to their observed behavior....Our paired intervention test holds an instructed agent’s executed trajectory fixed while varying its private instruction, isolating leakage-induced changes in surrounding agents. We also construct WOMD-PACT,...Finally,...Our evaluation reveals that existing conditioning designs displace 23–83% of nearby uninstructed agents through …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2611.22855</code> / <code>dislike</code></li>
+</ul>
+<h3>12. <a href="https://arxiv.org/abs/2611.39156">Diverse Safety-Critical Scenario Generation for Automated Vehicles: A Feature-Driven Optimization Approach</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：2026-11-28　|　来源：semantic_scholar</li>
+<li>作者：N. Javanmardi, N. Rajesh, K. T. Kurian, E. Lefeber, J. P. N. van de Wouw, M. Alirezaei</li>
+<li><strong>综合分 6.7</strong>　嵌入相关 0.93　质量 0.08　LLM: 相关8 新颖6 实验7 入门6</li>
+<li>作者最高 h-index: 23</li>
+<li>📝 TL;DR：面向自动驾驶场景化测试，论文建立行为建模框架，把多样化安全关键场景生成形式化为以临界度指标为代价函数的多峰优化问题，并用基于聚类的进化算法寻找多个局部与全局最优。为使解集兼具危险性与多样性，作者引入基于特征的场景不相似度度量，改造物种形成式进化算法，将其嵌入搜索策略，并据此定义特征多样性指标评估探索效果。方法通过仿真用例验证能够生成一组既危险又彼此差异明显的场景。</li>
+<li>💡 理由：研究输出是车辆交互的安全关键场景集合，用于自动驾驶测试，属于对抗/危险场景生成范畴，故归入 scen_adversarial；但仅以行为级优化与仿真用例验证，缺少车辆动力学可行性与实车/闭环规划器评估，创新点主要是优化与多样性度量的组合。</li>
+<li><a href="https://arxiv.org/pdf/2611.39156">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2611.39156">arXiv</a></li>
+<li>摘要：This paper develops an approach for the generation of diverse, safety-critical scenarios for scenario-based testing in automated vehicles. We propose a behavioral modeling framework to formalize an optimization problem that supports such scenario generation. Then, we exploit a clustering-based evolutionary algorithm to identify diverse local and global optima. In particular, we define the optimization problem with a criticality metric as the cost function. The solution set of this multimodal optimization problem, which includes multiple optima, represents unsafe scenarios in terms of the criti…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2611.39156</code> / <code>dislike</code></li>
+</ul></body>
