@@ -1,0 +1,160 @@
+<!doctype html><meta charset='utf-8'><title>Paper Radar 2026-12-13</title><body style='max-width:900px;margin:auto;font-family:sans-serif;line-height:1.6'><h1>📡 Paper Radar 日报 2026-12-13</h1>
+<blockquote>
+<p>来源召回：{'arxiv': 161, 'openalex': 339, '期刊:T-ITS': 0, '期刊:T-IV': 0, '期刊:RA-L': 0, '期刊:T-RO': 0, '期刊:IJRR': 5, '期刊:TVT': 0, '期刊:TCST': 0, '期刊:T-MECH': 0, '期刊:Automatica': 24, '期刊:VSD': 5, '期刊:CEP': 11, '期刊:Transportation Research Part C': 15, '期刊:COMMTR': 2, '期刊:IEEE OJCSYS': 0, '期刊:Journal of Field Robotics': 4, '期刊:IEEE Transactions on Field Robotics': 0, '期刊:Annual Reviews in Control': 0, '期刊:机械工程学报': 0, '期刊:汽车工程': 0, '期刊:中国公路学报': 0, '期刊:兵工学报': 0, '期刊:自动化学报': 0, '期刊:北京理工大学学报': 0, 'journals': 66, 'semantic_scholar': 23, 'RSS:中国公路学报': 0, 'rss': 0, 'deepseek_search': 89, 'citations': 6}　→ 去重后 442　→ 嵌入预筛 40　→ 推送 12　|　嵌入: tfidf　评分: LLM(deepseek-flash)</p>
+</blockquote>
+<p>基础检索范围：2026-12-10 至 2026-12-13。</p>
+<h2>运动规划（5）</h2>
+<h3>1. <a href="https://arxiv.org/abs/2612.09686">An Intention and Interaction-Driven Fast-Slow Decision-Making System for Autonomous Driving Under Human Uncertainty - License: arXiv</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 7.2</strong>　嵌入相关 1.00　质量 0.13　LLM: 相关9 新颖7 实验6 入门5</li>
+<li>作者最高 h-index: 36</li>
+<li>📝 TL;DR：论文面向自动驾驶中乘客自然语言意图与交互式决策难以统一的问题，提出快慢双层决策系统：慢系统利用LLM理解场景与意图，快系统以博弈/交互模型在毫秒级生成可行行为，并处理意图到交互决策的可控映射。验证包括乘客指令响应实验与交通效率、安全性、舒适性指标。摘要显示框架能提升任务成功率与通行效率并保持安全舒适，但关键量化结果和完整实验设置未在给定材料中展开。</li>
+<li>💡 理由：聚焦LLM作为自动驾驶意图理解与决策推理器，并涉及行为/决策基元的快慢协同，与plan_llm_primitive高度匹配；摘要未给出完整量化对比，精读时需核对交互博弈与LLM接口细节。</li>
+<li><a href="https://arxiv.org/pdf/2612.09686">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.09686">arXiv</a></li>
+<li>摘要：The slow system processes scene information,... and passenger-instruction response experiments demonstrate that the proposed framework improves task success and traffic efficiency while maintaining safety and ride comfort,
+ requiring autonomous vehicles not only to execute driving tasks safely but also to understand the intent-based driving-behavior requirements conveyed in passengers’ natural-language requests and adapt their behavior accordingly [4]. A central challenge is that the autonomous driving behavior be understandable and safe to other traffic participants.The passenger requests can…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.09686</code> / <code>dislike</code></li>
+</ul>
+<h3>2. <a href="https://arxiv.org/abs/2612.13021">Retrospection, Inspection and Prospection: Holistic Temporal Modeling for Vision-and-Language Navigation</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 6.5</strong>　嵌入相关 0.83　质量 0.07　LLM: 相关8 新颖7 实验6 入门5</li>
+<li>实验关键词: nuscenes；作者最高 h-index: 20</li>
+<li>📝 TL;DR：现有自动驾驶视觉语言模型方法多直接微调通用 VLM 或与端到端系统简单拼接，缺乏有效跨视角交互、任务特化适配与结构化空间运动先验。作者提出 TriPNav 框架：用初步交互（PI）编码器以交替注意力建模跨视角场景关系，用并行 LoRA（P-LoRA）在感知、预测、规划三类任务上实现专门推理，并注入预训练端到端驾驶模型中间特征与数值/文本提示以增强空间与运动理解。在 DriveLM 上使三种 VLM 骨干 Final Score 分别绝对提升 1.57、1.58、1.72 分；nuScenes-QA 总体准确率 51.8%，超最强基线 1.3 个百分点。</li>
+<li>💡 理由：直接研究 VLM 将多视角驾驶场景映射为感知—预测—规划输出，与视觉语言大模型-场景行为映射子方向高度契合，且有量化增益；但评测以问答为主，向真实轨迹/控制接口的落地仍是限制。</li>
+<li><a href="https://arxiv.org/pdf/2612.13021">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.13021">arXiv</a></li>
+<li>摘要：[Submitted on 8 Dec 2026]
+Title:Retrospection, Inspection and Prospection: Holistic Temporal Modeling for Vision-and-Language Navigation
+Holistic Temporal Modeling for Vision-and-Language Navigation, by Nan Song and 4 other authors
+Abstract:Large vision-language models (VLMs) have shown promising capabilities in scene understanding, enhancing the explainability of driving behaviors and interactivity with users. Existing methods primarily fine-tune general-purpose VLMs on multi-view images and driving-related text, or integrate them with end-to-end (E2E) driving systems. However, these approach…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.13021</code> / <code>dislike</code></li>
+</ul>
+<h3>3. <a href="https://arxiv.org/abs/2612.14504">InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction - License: arXiv</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 6.4</strong>　嵌入相关 0.52　质量 0.04　LLM: 相关9 新颖8 实验5 入门4</li>
+<li>作者最高 h-index: 11</li>
+<li>📝 TL;DR：针对视觉-语言-动作（VLA）驾驶模型依赖固定离线演示、缺乏由自身决策所引发状态的监督问题，提出 InteractVLA 自改进框架：用世界模型想象未来状态并递归回馈给 VLA，形成多步“动作—后果”交互式 rollout，使策略接触到自身决策诱发的状态。方法上设计非对称动作-转移双 Transformer，在单次前向中同时完成动作生成与状态转移建模。摘要提到 imagined states 逐步偏离日志交通后常规 replay 难以适用，但未给出量化实验结论。</li>
+<li>💡 理由：匹配 plan_vlm_scene_behavior：VLA 将驾驶场景映射为动作/轨迹并做端到端自改进；但重心在世界模型想象交互而非纯场景-行为映射。摘要截断、缺量化结果，可重点看双 Transformer 与 rollout 设计。</li>
+<li><a href="https://arxiv.org/pdf/2612.14504">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.14504">arXiv</a></li>
+<li>摘要：InteractVLA: Self-Improving Autonomous Driving through Imagined Interaction
+Vision-Language-Action (VLA) models have shown strong potential for autonomous driving, yet their learning remains largely confined to fixed offline demonstrations. Such offline training provides little supervision from the states and consequences induced by the policy’s own decisions, limiting continual self-improvement. We present InteractVLA, a framework for self-improving autonomous driving through imagined interaction.... we introduce an Asymmetric Action-Transition Dual Transformer that jointly performs action ge…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.14504</code> / <code>dislike</code></li>
+</ul>
+<h3>4. <a href="https://arxiv.org/abs/2612.09397">CoDriveD2T: A Decision-to-Trajectory Grounding Framework for LLM-Based Cooperative Autonomous Driving - License: CC BY 4.0</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 6.1</strong>　嵌入相关 0.55　质量 0.08　LLM: 相关8 新颖7 实验6 入门5</li>
+<li>实验关键词: closed-loop；作者最高 h-index: 21</li>
+<li>📝 TL;DR：论文针对LLM协同自动驾驶中“共识到执行”的落差，提出CoDriveD2T决策到轨迹接地框架。其LCDM模块通过多轮协商生成驾驶决策，并引入车辆动力学知识降低不安全共识风险；OBA模块预测未来航点序列不同运动学阶段的边界，将高层决策语义与阶段对齐；STR模块再把语义引导注入轨迹细化。方法旨在减少高共识低安全的假阳性协商，摘要未给出完整量化验证结果。</li>
+<li>💡 理由：匹配plan_llm_primitive：以LLM协商决策并为下游轨迹规划提供语义引导，涉及决策到执行的接地；但不是基元库增量扩展，且摘要未展示完整量化结果。</li>
+<li><a href="https://arxiv.org/pdf/2612.09397">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.09397">arXiv</a></li>
+<li>摘要：Large language models (LLMs) provide a promising semantic interface for cooperative autonomous driving by enabling vehicles to negotiate high-level intentions in complex traffic scenarios. However, existing LLM-based driving systems still exhibit a consensus-to-execution gap.... including (i) the LLM-based Consensus Decision Making (LCDM) module that generates driving decisions through negotiation and incorporates vehicle dynamics knowledge to reduce the risk of unsafe consensus; (ii) the Ordered Boundary Alignment (OBA) module that predicts the boundaries of different kinematic stages of the …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.09397</code> / <code>dislike</code></li>
+</ul>
+<h3>5. <a href="https://arxiv.org/abs/2612.13599">\pdfxform@: Event Cameras for Dynamic Driving Reasoning and Planning - To keep the largest groups and the most frequent answers from dominating training, we sample groups, and answer classes within e...</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 5.9</strong>　嵌入相关 0.54　质量 0.06　LLM: 相关8 新颖6 实验6 入门4</li>
+<li>实验关键词: nuscenes；作者最高 h-index: 15</li>
+<li>📝 TL;DR：面向事件相机驱动的动态驾驶推理与规划，作者在已有视觉语言模型框架上增加轻量 MLP 回归头，从最后一个提示 token 的隐状态直接预测六个未来路点，并同时回归自车速度与偏航率两个辅助运动学目标；两个辅助量仅由过去 0.5 秒位姿估计，避免未来信息泄漏。模型由预训练 Qwen 与 RVT 权重初始化，在官方 nuScenes 规划训练划分上训练 6250 步，采用组平衡采样与自车历史 dropout，使模型在有、无自车状态时均能规划。评测将基线分为通用 VLM、驾驶专用 VLM 与事件相机方法三类，在统一标记输入和提示下零样本比较。</li>
+<li>💡 理由：直接以驾驶 VLM 将场景（含事件相机与标记输入）映射为未来路点，属于 plan_vlm_scene_behavior 的核心接口；用回归头替代自回归文本解码、按官方规划划分训练并系统对比多类 VLM 基线，实验设计值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2612.13599">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.13599">arXiv</a></li>
+<li>摘要：B.4 Planning Model
+To plan trajectories without slow text decoding, we extend \pdfxform@ with a lightweight regression head trained under the official planning splits.
+Regression Head. The planning variant retains the full architecture of our method and attaches an MLP regression head to the final-layer hidden state at the last prompt token. This head predicts six future waypoints alongside two auxiliary kinematic targets, current ego speed and yaw rate, estimated strictly from poses over the past 0.5 s so no future information leaks into supervision. Each target is normalized by a factor of 1…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.13599</code> / <code>dislike</code></li>
+</ul>
+<h2>运动控制（4）</h2>
+<h3>6. <a href="https://doi.org/10.1080/00423114.2026.2772885">A real-time learning-based NMPC framework for robust autonomous and shared-control drifting</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-08　|　来源：journals</li>
+<li>作者：Yiwen Sun, Efstathios Velenis, Ajinkya Krishnakumar</li>
+<li><strong>综合分 6.7</strong>　嵌入相关 0.48　质量 0.32　LLM: 相关9 新颖6 实验7 入门4</li>
+<li>刊会: Vehicle System Dynamics；作者最高 h-index: 32</li>
+<li>📝 TL;DR：面向四轮驱动电动车的高侧偏漂移控制，提出学习增强的实时 NMPC 框架：采用含联合滑移轮胎力与载荷转移的双轨模型刻画多平衡非线性行为，用 SQP-RTI 求解器配合热启动保证激进机动下的求解一致性；引入随机傅里叶特征高斯过程补偿未建模动力学与轮胎-路面摩擦不确定性。仿真表明在摩擦突降与轮胎参数失配下仍保持漂移稳定与跟踪精度，而常规 NMPC 性能退化甚至失去可行性；驾驶员在环转向辅助实验显示可减小驾驶员引起的振荡并改善侧偏稳定。</li>
+<li>💡 理由：属于极限工况下车辆实时非线性 MPC，含 GP 残差补偿与实时求解部署，是 MPC 与车辆控制器部署子方向的核心工作，并提供摩擦突降、参数失配与驾驶员在环的对照证据，值得精读。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421f4f848d228226f/10.1080/00423114.2026.2772885">WebVPN</a> · <a href="https://doi.org/10.1080/00423114.2026.2772885">DOI</a></li>
+<li>摘要：This paper presents a learning-enhanced nonlinear model predictive control (NMPC) framework for robust autonomous and driver-assisted drifting of a four-wheel-drive electric vehicle. A double-track model incorporating combined-slip tyre forces and load transfer is employed to capture the nonlinear and multi-equilibrium behaviour of the vehicle in the high-sideslip regime. The NMPC problem is implemented using a real-time SQP-RTI solver with a warm-start strategy to support solver consistency during aggressive manoeuvres. To address modelling error and environmental uncertainties arising from t…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1080/00423114.2026.2772885</code> / <code>dislike</code></li>
+</ul>
+<h3>7. <a href="https://doi.org/10.70267/cai.v3n9.0711">Research Progress of Model Predictive Control in Autonomous Vehicle Path Tracking</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-11　|　来源：openalex</li>
+<li>作者：Jiayuan Gu</li>
+<li><strong>综合分 6.2</strong>　嵌入相关 0.86　质量 0.00　LLM: 相关9 新颖3 实验6 入门8</li>
+<li>📝 TL;DR：该文综述模型预测控制在自动驾驶车辆路径跟踪中的应用与研究进展，围绕跟踪精度、车辆稳定性与实时性难以兼顾的问题，梳理基础MPC、自适应MPC、约束MPC、线性/多参考点MPC及融合MPC等方向。文章指出MPC仍存在模型依赖强、计算复杂度高、复杂工况适应性不足等限制，并展望轻量化实时优化、复杂工况适应与规划控制协同。作为综述，其贡献在分类梳理而非新算法或实验验证。</li>
+<li>💡 理由：直接对应自动驾驶路径跟踪的MPC综述，覆盖约束、自适应与实时性等ctrl_mpc核心议题，适合初学者建立框架；但无新方法或量化实验，新颖性有限。</li>
+<li><a href="https://journals.zeuspress.org/index.php/CAI/article/download/2128/1888">PDF (published)</a> · <a href="https://doi.org/10.70267/cai.v3n9.0711">DOI</a></li>
+<li>摘要：In view of the problem that it is difficult to balance tracking accuracy, vehicle stability and real-time performance in autonomous vehicle path tracking control under complex working conditions, this paper reviews the application and research progress of Model Predictive Control (MPC) in this field. This review focuses on analyzing the main research directions such as basic MPC, adaptive MPC, constrained MPC, linear and multi-reference point MPC and fusion MPC. Existing research shows that MPC path tracking technology is gradually developing from the sole pursuit of tracking accuracy to the c…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.70267/cai.v3n9.0711</code> / <code>dislike</code></li>
+</ul>
+<h3>8. <a href="https://doi.org/10.3217/49zar-qsp75">&lt;<An>&gt; integrated testing methodology for automated vehicles: from component-level development to system-level assessment</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-11　|　来源：openalex</li>
+<li>作者：Duc Tien Bui</li>
+<li><strong>综合分 6.0</strong>　嵌入相关 0.57　质量 0.00　LLM: 相关8 新颖6 实验7 入门6</li>
+<li>📝 TL;DR：论文面向自动驾驶车辆提出从部件开发到系统评估的集成测试方法。部件层分别研究横向LQR控制器的优化标定、基于MPC的自适应巡航控制，以及图搜索与MPC结合的分层轨迹规划，并用多目标参数优化表达激进、普通和防御驾驶风格。系统层将规划控制模块接入MATLAB/Simulink、IPG CarMaker与PTV VISSIM联合仿真，在随机交通流中评估安全性、舒适性与能耗。摘要未报告完整量化结果。</li>
+<li>💡 理由：与ctrl_mpc高度相关：包含LQR优化标定、MPC自适应巡航及分层轨迹规划，并在CarMaker/VISSIM联合仿真中部署评估；但重点在集成测试流程，而非单一MPC算法创新。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421f4f848d228226f/10.3217/49zar-qsp75">WebVPN</a> · <a href="https://doi.org/10.3217/49zar-qsp75">DOI</a></li>
+<li>摘要：Transport systems for goods and passengers are increasingly expected to become safer, more comfortable, more efficient, and more sustainable. A key technological enabler for this development is automation of vehicles. However, automated vehicles require reliable validation methods before deployment in complex traffic environments. Conventional road testing is costly, time-consuming, difficult to reproduce, and unable to cover the large number of possible scenarios. Although deterministic tests and isolated component validation are useful, they cannot fully capture the interactions between auto…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.3217/49zar-qsp75</code> / <code>dislike</code></li>
+</ul>
+<h3>9. <a href="https://doi.org/10.21203/rs.3.rs-9971029/v1">Hierarchical Receding-Horizon State and Parameter Estimation for Longitudinal Dynamics in Autonomous Vehicles</a></h3>
+<ul>
+<li>子方向：运动控制 / 轨迹特征聚类与动力学参量学习　|　日期：2026-12-10　|　来源：openalex</li>
+<li>作者：Leandro Silva Barros, Daniel Henrique Braz de Sousa, Gustavo Simão Rodrigues, Elias Dias Rossi Lopes</li>
+<li><strong>综合分 3.3</strong>　嵌入相关 0.61　质量 0.00</li>
+<li>📝 TL;DR：（启发式）轨迹特征聚类与动力学参量学习：State observers play a crucial role in improving vehicle per</li>
+<li>💡 理由：与「轨迹特征聚类与动力学参量学习」的兴趣画像最接近。未调用大模型，相关度来自嵌入预筛。</li>
+<li><a href="https://www.researchsquare.com/article/rs-9971029/v1.pdf?c=1796943070000">PDF</a> · <a href="https://doi.org/10.21203/rs.3.rs-9971029/v1">DOI</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：State observers play a crucial role in improving vehicle performance, as optimization depends on states that are challenging to measure directly. The advancement of vehicle control systems and automated driving necessitates a comprehensive understanding of the vehicle's motion state to implement effective control strategies. These control systems aim to reduce human involvement while improving safety and efficiency. This paper introduces a hierarchical observer for unmeasurable states in longitudinal vehicle dynamics, addressing low observability in sensor-limited contexts. It employs an augme…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.21203/rs.3.rs-9971029/v1</code> / <code>dislike</code></li>
+</ul>
+<h2>场景生成（3）</h2>
+<h3>10. <a href="https://arxiv.org/abs/2612.17071">DriveVerse: Agentic Driving World Modeling for Generation, Simulation and Evaluation</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：2026-12-10　|　来源：arxiv, openalex, deepseek_search</li>
+<li>作者：Tianyi Yang, Chenjin Wang, Zexuan Wen, Tiangang Luo, Tianle Chen, Zihan Zhou 等</li>
+<li><strong>综合分 6.9</strong>　嵌入相关 0.79　质量 0.17　LLM: 相关8 新颖8 实验7 入门4</li>
+<li>实验关键词: waymo, closed-loop；作者最高 h-index: 19</li>
+<li>📝 TL;DR：可控视频生成虽能合成高保真驾驶视角，但交通事件与参与者行为仍编码于外部给定的布局与轨迹，无法随世界演化自主产生。作者提出 DriveVerse 智能体化驾驶世界模型，以共享框架集成 VLM 子智能体、交通执行层与可控多视角视频生成器：内循环耦合事件编排、在线演员控制、状态更新与多视角合成，外循环用参考轨迹可解性评估与经验记忆引导场景构建。基于 Waymo 构建 90 个复合交通冲突场景基准，720 次闭环 rollout 中八种驾驶策略成功率仅 20–50%，暴露显著能力缺口。</li>
+<li>💡 理由：以 VLM 子智能体自主构建安全关键、可闭环交互的复合冲突场景并配套基准，贴合车辆约束下对抗/安全关键场景生成方向，闭环成功率统计有说服力；场景有效性依赖参考 rollout 可解性评估。</li>
+<li><a href="https://arxiv.org/pdf/2612.17071">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.17071">arXiv</a> · <a href="https://doi.org/10.48550/arxiv.2612.17071">DOI</a></li>
+<li>摘要：Controllable video generation synthesizes high-fidelity driving views, offering a promising foundation for interactive driving simulation. However, traffic events and participant behavior remain encoded in externally supplied layouts and trajectories rather than generated autonomously as the world evolves. We introduce DriveVerse, an agentic driving world model that autonomously constructs safety-critical scenarios and supports closed-loop interaction with driving policies. Built around a shared harness, DriveVerse integrates VLM-based subagents, a traffic execution layer, and a controllable m…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.17071</code> / <code>dislike</code></li>
+</ul>
+<h3>11. <a href="https://doi.org/10.1109/lra.2026.3752312">StyleAD: Safe and Adaptive Trajectory Planning via Style-Aware World Models</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆运动学约束的场景生成　|　日期：2027-01-01　|　来源：semantic_scholar</li>
+<li>作者：Xin-Yi Quan, Zhi-Wei Zhang, Yi Zhao, Zhen Wang, Kai-Jie Bao, Wen-Chao Ding</li>
+<li><strong>综合分 6.1</strong>　嵌入相关 0.60　质量 0.34</li>
+<li>刊会: Robotics and Automation Letters；实验关键词: nuplan, closed-loop；作者最高 h-index: 11</li>
+<li>📝 TL;DR：（启发式）车辆运动学约束的场景生成：Trajectory planning is critical for safe and comfortable auton</li>
+<li>💡 理由：与「车辆运动学约束的场景生成」的兴趣画像最接近。刊会线索：Robotics and Automation Letters 实验线索：nuplan、closed-loop</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421f4f848d228226f/10.1109/lra.2026.3752312">WebVPN</a> · <a href="https://doi.org/10.1109/lra.2026.3752312">DOI</a></li>
+<li>摘要：Trajectory planning is critical for safe and comfortable autonomous driving in complex urban environments. While reinforcement learning (RL) offers a promising framework for closed-loop decision-making, its effectiveness depends heavily on the realism and diversity of surrounding agents in the training environment. Existing autoregressive world models enable reactive multi-agent simulation, but they typically rely on a homogeneous behavior model, limiting policy robustness across diverse traffic styles. To address this limitation, we propose StyleAD, a safe and adaptive trajectory planning fra…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1109/lra.2026.3752312</code> / <code>dislike</code></li>
+</ul>
+<h3>12. <a href="https://arxiv.org/abs/2612.15629">OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering</a></h3>
+<ul>
+<li>子方向：场景生成 / 场景数据管理、标注与后处理　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 5.9</strong>　嵌入相关 0.66　质量 0.07</li>
+<li>实验关键词: nuscenes, argoverse, highd, closed-loop；作者最高 h-index: 20</li>
+<li>📝 TL;DR：（启发式）场景数据管理、标注与后处理：[Submitted on 9 Dec 2026]
+Title:OOD-Aware Joint Prediction an</li>
+<li>💡 理由：与「场景数据管理、标注与后处理」的兴趣画像最接近。实验线索：nuscenes、argoverse、highd</li>
+<li><a href="https://arxiv.org/pdf/2612.15629">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.15629">arXiv</a></li>
+<li>摘要：[Submitted on 9 Dec 2026]
+Title:OOD-Aware Joint Prediction and Planning for Autonomous Driving with Contrastive Learning and Reconstruction-Based Filtering
+Abstract:Data-driven approaches demonstrate significant potential in comprehending complex traffic scenarios and endowing driving with advanced intelligence. However, deploying agents trained exclusively on clean datasets, without sufficient exposure to critical or hazardous situations, poses significant safety risks. Collecting balanced, diverse, and safety-critical data remains prohibitively expensive in practice. Furthermore, learning-ba…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.15629</code> / <code>dislike</code></li>
+</ul></body>
