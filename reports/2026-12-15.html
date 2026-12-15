@@ -1,0 +1,167 @@
+<!doctype html><meta charset='utf-8'><title>Paper Radar 2026-12-15</title><body style='max-width:900px;margin:auto;font-family:sans-serif;line-height:1.6'><h1>📡 Paper Radar 日报 2026-12-15</h1>
+<blockquote>
+<p>来源召回：{'arxiv': 31, 'openalex': 281, '期刊:T-ITS': 0, '期刊:T-IV': 0, '期刊:RA-L': 0, '期刊:T-RO': 0, '期刊:IJRR': 3, '期刊:TVT': 0, '期刊:TCST': 0, '期刊:T-MECH': 0, '期刊:Automatica': 26, '期刊:VSD': 3, '期刊:CEP': 13, '期刊:Transportation Research Part C': 12, '期刊:COMMTR': 2, '期刊:IEEE OJCSYS': 0, '期刊:Journal of Field Robotics': 4, '期刊:IEEE Transactions on Field Robotics': 0, '期刊:Annual Reviews in Control': 0, '期刊:机械工程学报': 0, '期刊:汽车工程': 0, '期刊:中国公路学报': 0, '期刊:兵工学报': 0, '期刊:自动化学报': 0, '期刊:北京理工大学学报': 0, 'journals': 63, 'semantic_scholar': 20, 'RSS:中国公路学报': 0, 'rss': 0, 'deepseek_search': 64, 'citations': 5}　→ 去重后 283　→ 嵌入预筛 40　→ 推送 12　|　嵌入: tfidf　评分: LLM(deepseek-flash)</p>
+</blockquote>
+<p>基础检索范围：2026-12-12 至 2026-12-15。</p>
+<h2>运动规划（8）</h2>
+<h3>1. <a href="https://arxiv.org/abs/2610.16634">Language2Drive: Do Vision-Language-Action Models Really Follow the Instructions in Autonomous Driving?</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 7.1</strong>　嵌入相关 0.39　质量 0.09　LLM: 相关10 新颖8 实验8 入门6</li>
+<li>实验关键词: carla, closed-loop；作者最高 h-index: 24</li>
+<li>📝 TL;DR：针对驾驶视觉-语言-动作（VLA）模型是否真正遵循自然语言指令的问题，本文提出Language2Drive基准，其核心是成对反事实单元：固定初始场景、仅改变指令，以区分孤立成功与反事实成对成功。研究在CARLA闭环、重建真实场景和开环驾驶基准上评测代表性驾驶VLA，并发布配套仿真器。结果显示93.2%的成功轨迹在替代可行指令下没有对应成功，模型常只完成偏好行为而忽略反事实指令，说明现有驾驶基准会高估指令跟随能力。</li>
+<li>💡 理由：直接对应VLM/VLA将驾驶场景与指令映射到行为/轨迹的子方向，且用反事实配对评测揭示语言控制失效，证据量化充分；适合精读其基准设计与评测协议。</li>
+<li><a href="https://arxiv.org/pdf/2610.16634">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2610.16634">arXiv</a></li>
+<li>摘要：arXiv:2610.16634v2 (cs)
+[Submitted on 12 Oct 2026 (v1), last revised 10 Dec 2026 (this version, v2)]
+Title:Language2Drive: Do Vision-Language-Action Models Really Follow the Instructions in Autonomous Driving?
+, by Zihan You and 21 other authors
+Abstract:Recent Vision-Language-Action (VLA) models increasingly use natural-language instructions to condition autonomous driving behavior. Yet existing closed-loop benchmarks primarily measure route completion, safety, and rule compliance, leaving a fundamental question unresolved: does language actually determine which feasible behavior the vehicle …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2610.16634</code> / <code>dislike</code></li>
+</ul>
+<h3>2. <a href="https://doi.org/10.1109/lsp.2026.3762909">Exploring Driving Corner-Case Understanding With Small Vision-Language Models</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-01-01　|　来源：deepseek_search</li>
+<li>作者：Junhong Lin, Chunlam Li, Linhui Wang, Xiaoyu Liang, Wei Gao</li>
+<li><strong>综合分 6.9</strong>　嵌入相关 1.00　质量 0.00　LLM: 相关9 新颖6 实验6 入门6</li>
+<li>实验关键词: waymo</li>
+<li>📝 TL;DR：本文研究小型视觉语言模型在严格实时约束下理解自动驾驶极端场景的能力，提出极简评测框架 CornerDrive，将联合视觉问答（VQA）与轨迹规划通过共享自回归表示和轻量 waypoint 解码统一起来。作者比较单任务与跨任务训练，并在 CODA-LM 与 Waymo 端到端驾驶挑战赛数据上评估。结果显示 VQA 到规划的迁移获得最佳规划分数，但四项 VQA 分数均下降，联合训练在两项任务上保持有竞争力表现并存在指标依赖的权衡。</li>
+<li>💡 理由：与 plan_vlm_scene_behavior 高度匹配：以 VLM 联合完成驾驶场景 VQA 与轨迹/waypoint 输出，属于场景到行为或轨迹映射及端到端驾驶。框架本身非新架构，但跨任务迁移结论有精读价值，需注意摘要提到的指标权衡与实时性限制。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421f9f244993f20645f6c0dc7a59d50267b1ab4a9/document/11843911">WebVPN</a> · <a href="https://ieeexplore.ieee.org/servlet/wayf.jsp?entityId=https%3A%2F%2Fidp.bit.edu.cn%2Fidp%2Fshibboleth&amp;url=https%3A%2F%2Fieeexplore.ieee.org%2Fdocument%2F11843911">CARSI</a> · <a href="https://doi.org/10.1109/lsp.2026.3762909">DOI</a></li>
+<li>摘要：Exploring Driving Corner-Case Understanding With Small Vision-Language Models</li>
+</ul>
+<p>Autonomous driving corner cases present a persistent challenge, posing significant difficulties for real-time performance, scene perception, and decision-making. While Vision- Language Models (VLMs) offer a promising solution, existing large-scale models suffer from high latency, and smaller models often struggle with complex reasoning. In this work, we introduce CornerDrive, a minimalist evaluation framework to study what capabilities small VLMs require to handle safety-critical corner cases under strict real-time …
+- 反馈：<code>python -m paper_radar feedback like doi:10.1109/lsp.2026.3762909</code> / <code>dislike</code></p>
+<h3>3. <a href="https://arxiv.org/abs/2612.13865">HARP: Hindsight Reflection Autonomously Improves Robot Policies - We provide this information to an off-the-shelf VLM, which we use as the source of prior knowledge to reflect on the policy’s be...</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 6.4</strong>　嵌入相关 0.35　质量 0.22　LLM: 相关9 新颖7 实验6 入门5</li>
+<li>作者最高 h-index: 200</li>
+<li>📝 TL;DR：提出HARP事后反思框架：用现成VLM在动作块粒度评价策略行为（好/坏/因果坏）并给出可执行的子任务级修正指令，配合保留策略与驾驶分数的记忆迭代微调高层策略；测试期引入FLUTE最佳-N选择，由VLM评论者对候选取样评估前进度、与指令对齐、动作正确性及碰撞、违章、越界等六项准则。实验显示可自主改进驾驶策略的行为策略选择。</li>
+<li>💡 理由：正对应'VLM-场景行为映射'子方向：VLM吃驾驶观测与动作块，输出行为判定和子任务命令，再驱动底盘策略闭环改进，含路口场景实例；建议精读其动作块标签粒度与FLUTE验证器-生成器差杠杆。</li>
+<li><a href="https://arxiv.org/pdf/2612.13865">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.13865">arXiv</a></li>
+<li>摘要：The VLM is first asked to summarize and describe the behavior of the policy at the granularity of each action chunk. It outputs a JSON object that labels each chunk as good, bad, causally bad (could lead to bad behavior) or as having no strong signal, and provides a short description of why that label was given. As shown in Fig. 2, a vehicle might start making a turn which won’t directly lead to a bad outcome but may just be risky....Then, the VLM is queried to provide an appropriate correction to the “bad” chunks, in the form of a subtask command,, that should have been used to condition the …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.13865</code> / <code>dislike</code></li>
+</ul>
+<h3>4. <a href="https://arxiv.org/abs/2612.14725">See Together, Understand Better, Drive Smarter: A Vision-Language Reasoning and Planning Benchmark for Cooperative Autonomous Driving - where indexes the reference points and pp is a small constant</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 6.2</strong>　嵌入相关 0.38　质量 0.04　LLM: 相关9 新颖7 实验6 入门5</li>
+<li>作者最高 h-index: 11</li>
+<li>📝 TL;DR：本文面向协同自动驾驶提出视觉-语言推理与规划基准及CoVL-Drive方法，将自车上下文、驾驶语义与压缩BEV token置于共享多模态空间，通过指令条件化的多模态序列生成同时完成开放推理与轨迹规划。方法采用BEV编码器与Qwen3多模态大模型两阶段训练，并在ST-P3、UniAD等评测设置下与个体自动驾驶基线比较。结果显示其轨迹精度与有效性更均衡，平均碰撞率在ST-P3下由0.05降至0、UniAD下由0.26降至0.01；但材料片段缺失完整实验细节。</li>
+<li>💡 理由：匹配VLM/多模态大模型从场景表示与指令生成驾驶推理和轨迹的子方向，BEV共享表示与两阶段训练是核心证据；摘要片段不完整，需核对协同设置与指标定义。</li>
+<li><a href="https://arxiv.org/pdf/2612.14725">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.14725">arXiv</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：Adaptive Interaction Modeling
+Instead of representation-based cooperative driving that learn a direct mapping from perception to future waypoints (Yu et al. 2025; Song et al. 2026), we employ a MLLM that represents ego-centric context and driving semantics in a shared token space, and perform reasoning and planning through instruction-conditioned multimodal sequence generation.
+Specifically, the language instruction and the historical ego state PtP_{t} are encoded as textual tokens, while 𝒮t\mathcal{S}<em>{t} is compressed into a compact BEV token sequence FcobevF</em>{co}^{bev} with 2D positional en…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.14725</code> / <code>dislike</code></li>
+</ul>
+<h3>5. <a href="https://arxiv.org/abs/2509.03462">A hybrid framework fusing large language models and kinematic trajectory model for physically plausible lane change trajectory prediction</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：2026-12-11　|　来源：journals, deepseek_search</li>
+<li>作者：Zhuo Cao, Zuduo Zheng, Yunxiao Shi, Mehmet Yildirimoḡlu, Min Xu, Md. Mazharul Haque</li>
+<li><strong>综合分 6.2</strong>　嵌入相关 0.42　质量 0.43　LLM: 相关7 新颖7 实验7 入门5</li>
+<li>刊会: Transportation Research Part C；作者最高 h-index: 9</li>
+<li>📝 TL;DR：提出SAM-LLM混合模型，将微调大语言模型与运动学换道模型结合，用于可解释且物理可行的换道轨迹预测。LLM不直接输出坐标，而是在车辆越过车道线时生成改进正弦加速度模型参数，包括横向位移、持续时间、初始横向速度和纵向速度变化；车道保持场景则输出离散坐标。与20点坐标生成LLM基线相比，输出规模降低90%、推理时间降低54%，整体意图预测准确率98.73%；轻量序列编码器同域精度相近，说明精度主要来自物理参数化输出。该任务是在换道已发生后预测剩余轨迹，不是提前意图预测或规划控制。</li>
+<li>💡 理由：以LLM输出运动学换道模型参数，属于LLM与车辆轨迹基元参数结合的可解释预测，和LLM驱动运动规划及参数化基元方向较接近；但它是后验轨迹预测而非规划决策，且未做闭环控制验证。</li>
+<li><a href="https://arxiv.org/pdf/2509.03462">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2509.03462">arXiv</a> · <a href="https://doi.org/10.1016/j.trc.2026.106215">DOI</a></li>
+<li>摘要：This work introduces SAM-LLM, a hybrid model that combines a Large Language Model (LLM) with a kinematic lane change model for autonomous driving. The system is designed for interpretable lane change trajectory prediction by finetuning an LLM to output the core physical parameters of a trajectory model instead of raw coordinates. For lane-keeping scenarios, the model predicts discrete coordinates, but for lane change maneuvers, it generates the parameters for a modified Sinusoidal Acceleration Model (SAM), including lateral displacement, maneuver duration, initial lateral velocity, and longitu…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2509.03462</code> / <code>dislike</code></li>
+</ul>
+<h3>6. <a href="https://arxiv.org/abs/2612.18155">NAVSIMv2+: When Does LiDAR Help End-to-End Driving? - Where: tight roads</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 5.3</strong>　嵌入相关 0.33　质量 0.02　LLM: 相关7 新颖6 实验7 入门5</li>
+<li>实验关键词: navsim；作者最高 h-index: 5</li>
+<li>📝 TL;DR：针对端到端驾驶规划器何时真正受益于 LiDAR 的问题，本文在 NAVSIM/NAVSIMv2+ 上做传感器与场景分层的系统分析。结果表明增益集中在道路净空最小的五分之一场景（EPDMS +3.1），宽路几无增益；LiDAR 主要提升 28–32 m 远距离道路边界预测精度（误差降低 0.37 m），使越界检查（DAC）失败场景减少 25%。据此提出 FuseDrive，在 navtest 合成夜间场景取得最高 PDMS/EPDMS（90.9/89.6），昼夜平均 92.1/90.5。</li>
+<li>💡 理由：属场景到行为/轨迹映射的端到端驾驶规划，给出远距边界误差与 DAC 失败率的可量化因果链条，值得精读；但不是 VLM/LLM 驱动，属相机-LiDAR 融合感知到规划器。</li>
+<li><a href="https://arxiv.org/pdf/2612.18155">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.18155">arXiv</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：Where: tight roads
+The reference path is that of the rule-based PDM-Closed planner [9], which NAVSIM computes for every scene and which does not depend on either model; tight and wide roads are the fifths of the scenes with the smallest and the largest clearance. The gain, in EPDMS and in DAC alike, is largest where this clearance is smallest (+3.1 EPDMS in the tightest fifth of the scenes) and disappears on wide roads, where both planners always stay on the road. LiDAR thus helps where the road leaves little room.
+Why: the far road boundary
+To see where the planner believes the road ends, we …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.18155</code> / <code>dislike</code></li>
+</ul>
+<h3>7. <a href="https://arxiv.org/abs/2612.19363">Weight-Space Programming for Autonomous Driving: From Benchmarks to a Real Car</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：2026-12-11　|　来源：deepseek_search</li>
+<li>作者：Bhanuteja Vadlamudi, Aron Distelzweig, Faris Janjoš, Andreas Look</li>
+<li><strong>综合分 5.1</strong>　嵌入相关 0.57　质量 0.00　LLM: 相关5 新颖8 实验7 入门4</li>
+<li>实验关键词: nuscenes, closed-loop</li>
+<li>📝 TL;DR：探索权重空间编程WSP应用于自动驾驶，让LLM智能体读取训练后网络权重并直接修改少量权重而无需梯度下降。在nuScenes上使UniAD开环规划误差降9%，但闭环HUGSIM未迁移；闭环直接编辑可提升同交通类型留出场景，跨交通类型增益有限。还在1:6实车Qwen-Drive上验证，静止起步成功率由17%升至92%，红灯停线保持81%对79%。</li>
+<li>💡 理由：属LLM驱动的自动驾驶规划网络行为修正，与LLM推理和知识驱动规划接近，但并非构建或扩展行为基元库；开闭环迁移与实车实验值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2612.19363">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.19363">arXiv</a></li>
+<li>摘要：When a neural network fails in a specific situation, the usual remedy is to collect more data of that situation and to retrain the network. Weight-space programming (WSP) offers an alternative. A large language model (LLM) agent reads the weights of the trained network, works out what individual parts of the network do, and then edits a few weights directly, without gradient descent. In this paper, we apply WSP to neural networks in the context of autonomous driving, in open and closed loop. We study UniAD, because it is one of the most widely used end-to-end planners, and Qwen-Drive, because …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.19363</code> / <code>dislike</code></li>
+</ul>
+<h3>8. <a href="https://arxiv.org/abs/2604.09712">LAST: Leveraging Tools as Hints to Enhance Spatial Reasoning for Multimodal Large Language Models - Δ\Delta (delta) 18.00↑\uparrow 10.91↑\uparrow 14.90↑\uparrow 2.54↑\uparrow</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 2.8</strong>　嵌入相关 0.50　质量 0.04</li>
+<li>作者最高 h-index: 11</li>
+<li>📝 TL;DR：（启发式）视觉语言大模型-场景行为映射：LAST-7B achieves consistently high Tool SR across all evalua</li>
+<li>💡 理由：与「视觉语言大模型-场景行为映射」的兴趣画像最接近。未调用大模型，相关度来自嵌入预筛。</li>
+<li><a href="https://arxiv.org/pdf/2604.09712">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2604.09712">arXiv</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：LAST-7B achieves consistently high Tool SR across all evaluated benchmarks (88.67%–99.67%), indicating reliable tool invocation. More importantly, successful tool usage leads to substantial accuracy gains: on SPBench-SI and EmbSpatial, accuracy improves by approximately 29% (69.69% vs. 40.82%) and 20% (80.74% vs. 60.00%), respectively. Even on CVBench, where the backbone already performs well, successful tool execution still yields a meaningful +3.86% improvement. These consistent gains confirm that the model meaningfully incorporates tool outputs into its reasoning rather than using them supe…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2604.09712</code> / <code>dislike</code></li>
+</ul>
+<h2>运动控制（1）</h2>
+<h3>9. <a href="https://arxiv.org/abs/2607.14688">MIND-CAV: Multi-Intelligence Negotiation and Decision System for Connected Autonomous Vehicles - Vehicles occupying the target lane prevent the requester from moving directly, testing coordination when a gap must first be cre...</a></h3>
+<ul>
+<li>子方向：运动控制 / 轨迹特征聚类与动力学参量学习　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 3.1</strong>　嵌入相关 0.32　质量 0.06</li>
+<li>实验关键词: carla；作者最高 h-index: 16</li>
+<li>📝 TL;DR：（启发式）轨迹特征聚类与动力学参量学习：Vehicles occupying the target lane prevent the requester fro</li>
+<li>💡 理由：与「轨迹特征聚类与动力学参量学习」的兴趣画像最接近。实验线索：carla</li>
+<li><a href="https://arxiv.org/pdf/2607.14688">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2607.14688">arXiv</a></li>
+<li>摘要：Vehicles occupying the target lane prevent the requester from moving directly, testing coordination when a gap must first be created.
+Each scenario (S1--S3) is evaluated with 2, 4, and 8 vehicles and 21 repetitions per scenario and fleet size. For each repetition, all four methods use the same simulation seed and initial traffic conditions, with execution order randomized. This gives 189 runs per method and 756 runs overall....For each repetition, methods share spawn geometry, command set, speed targets, priority order, route, vehicle dynamics, blueprints, collision sensors, and lane-change co…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2607.14688</code> / <code>dislike</code></li>
+</ul>
+<h2>场景生成（3）</h2>
+<h3>10. <a href="https://doi.org/10.32604/cmc.2026.088176">A Precursor-Aware Framework for Evaluating Corner Cases in Autonomous Driving with Multimodal Models and V2X Collaboration</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：2027-01-01　|　来源：openalex</li>
+<li>作者：Matúš Čávojský, Matúš Dopiriak, Juraj Gazda, Gabriel Bugár</li>
+<li><strong>综合分 5.6</strong>　嵌入相关 0.63　质量 0.06　LLM: 相关7 新颖6 实验6 入门5</li>
+<li>实验关键词: closed-loop；作者最高 h-index: 17</li>
+<li>📝 TL;DR：该文针对自动驾驶边界案例评估中仅关注最终是否检出或规避、忽视危险显化前可用证据的问题，开展2016—2026年结构化叙述性综述：筛选250余条记录并评估147篇全文。方法上提出前兆感知五层框架，含场景图板、危险交互、前兆证据、感知退化与协同上下文，并定义时间参考点及前兆—危险指标；在九个匹配仿真变体上对hosted与本地多模态模型做开环验证，并设无危险与伪造消息对照。结果显示两系统最终识别相同，但分层评估可区分过程差异，说明协同观测在完全遮挡下可成为唯一直接证据。</li>
+<li>💡 理由：综述与框架聚焦自动驾驶边界案例的前兆证据、感知退化与V2X协同评估，并给出场景分层表示和开环多模态验证，与车辆安全关键场景生成/测试直接相关；但属叙述性综述，定量闭环验证有限。</li>
+<li><a href="https://cdn.techscience.cn/files/cmc/2027/TSP_CMC-90-1/TSP_CMC_88176/TSP_CMC_88176.pdf">PDF</a> · <a href="https://doi.org/10.32604/cmc.2026.088176">DOI</a></li>
+<li>摘要：Corner cases pose a significant challenge to the safe deployment of autonomous vehicles, as hazards frequently develop under partial observability, perception degradation, and limited reaction time. Existing studies commonly evaluate whether a hazard is eventually detected or avoided, but provide limited insight into the contextual evidence available before the hazard becomes explicit and whether this evidence enables an appropriately timed response. This article presents a structured narrative review of autonomous-driving corner-case research published between 2016 and June 2026. Over 250 can…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.32604/cmc.2026.088176</code> / <code>dislike</code></li>
+</ul>
+<h3>11. <a href="https://arxiv.org/abs/2612.05243">StreamOcc: 4D Gaussian Splatting for Stream Occupancy Forecasting - License: arXiv</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 5.4</strong>　嵌入相关 0.50　质量 0.10　LLM: 相关6 新颖7 实验7 入门3</li>
+<li>实验关键词: nuscenes；作者最高 h-index: 26</li>
+<li>📝 TL;DR：针对现有占用预测方法依赖潜变量转移或运动传播、易累积误差且输出时刻固定等问题，本文提出 StreamOcc 框架，用结构化 4D 高斯原语直接建模整个预测区间，将历史多视角图像特征与当前自车状态用于迭代细化高斯查询与锚点，构成统一时空场。由此可在多个目标时刻并行、独立采样语义占用而无需自回归式推演，细化后的自车状态表征还能同时支持未来轨迹预测。在 Occ3D-nuScenes 上取得对比方法中最优平均语义 mIoU、较强运动规划表现，推理速度 8.0 FPS。</li>
+<li>💡 理由：属于生成（高斯场）模型驱动的动态场景未来演化预测，与动态场景生成方向部分重合，且显式服务于自车轨迹预测与运动规划；但它面向占用场预测而非多智能体交互轨迹采样，因此在场景生成族中按边缘相关计分。</li>
+<li><a href="https://arxiv.org/pdf/2612.05243">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.05243">arXiv</a></li>
+<li>摘要：StreamOcc: 4D Gaussian Splatting for Stream Occupancy Forecasting
+Existing methods typically predict discrete future frames through latent transition or motion propagation, making them sensitive to accumulated errors and fixed output timestamps. We propose StreamOcc, a direct 4D field modeling framework that represents the forecasting interval using structured 4D Gaussian primitives. Historical multi-view image features and the current ego state are used to iteratively refine Gaussian queries and anchors, forming a unified spatio-temporal field. Semantic occupancy at multiple target timestamps…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.05243</code> / <code>dislike</code></li>
+</ul>
+<h3>12. <a href="https://doi.org/10.32604/cmc.2026.089282">Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive): Controlled Synthetic Mechanism Evaluation and Power-Informed Safety Validation Planning for Mixed-Traffic Driving</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2027-01-01　|　来源：openalex</li>
+<li>作者：Lin Shih-Lin</li>
+<li><strong>综合分 4.0</strong>　嵌入相关 0.50　质量 0.01</li>
+<li>实验关键词: carla；作者最高 h-index: 2</li>
+<li>📝 TL;DR：（启发式）基于扩散模型的动态场景生成：Mixed-traffic driving requires coherent perception and decisi</li>
+<li>💡 理由：与「基于扩散模型的动态场景生成」的兴趣画像最接近。实验线索：carla</li>
+<li><a href="https://www.techscience.com/files/onlinefirst/2026/10.14/TSP_CMC_89282/TSP_CMC_89282.pdf">PDF</a> · <a href="https://doi.org/10.32604/cmc.2026.089282">DOI</a></li>
+<li>摘要：Mixed-traffic driving requires coherent perception and decision-making under sensor degradation, temporal variation, complex agent interactions, and multimodal futures. This paper presents Evidence-Grounded Multimodal Semantic Driving (EGMS-Drive), an explainable driving framework that integrates reliability-aware multimodal representations, cross-modal alignment, motion-compensated temporal consistency, temporal traffic scene graphs, probabilistic intent and trajectory inference, tail-risk-aware utility optimization, minimal sufficient evidence, and an evidence-constrained large language mode…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.32604/cmc.2026.089282</code> / <code>dislike</code></li>
+</ul></body>
