@@ -1,0 +1,152 @@
+<!doctype html><meta charset='utf-8'><title>Paper Radar 2026-12-16</title><body style='max-width:900px;margin:auto;font-family:sans-serif;line-height:1.6'><h1>📡 Paper Radar 日报 2026-12-16</h1>
+<blockquote>
+<p>来源召回：{'arxiv': 273, 'openalex': 296, '期刊:T-ITS': 0, '期刊:T-IV': 0, '期刊:RA-L': 0, '期刊:T-RO': 0, '期刊:IJRR': 2, '期刊:TVT': 0, '期刊:TCST': 0, '期刊:T-MECH': 0, '期刊:Automatica': 31, '期刊:VSD': 4, '期刊:CEP': 15, '期刊:Transportation Research Part C': 14, '期刊:COMMTR': 2, '期刊:IEEE OJCSYS': 0, '期刊:Journal of Field Robotics': 5, '期刊:IEEE Transactions on Field Robotics': 0, '期刊:Annual Reviews in Control': 1, '期刊:机械工程学报': 0, '期刊:汽车工程': 0, '期刊:中国公路学报': 0, '期刊:兵工学报': 0, '期刊:自动化学报': 0, '期刊:北京理工大学学报': 0, 'journals': 74, 'semantic_scholar': 127, 'RSS:中国公路学报': 0, 'rss': 0, 'deepseek_search': 104, 'citations': 1}　→ 去重后 546　→ 嵌入预筛 40　→ 推送 12　|　嵌入: tfidf　评分: LLM(deepseek-flash)</p>
+</blockquote>
+<p>基础检索范围：2026-12-13 至 2026-12-16。</p>
+<h2>运动规划（5）</h2>
+<h3>1. <a href="https://arxiv.org/abs/2612.21380">DriveDistill: A Unified Distillation Framework for Real-Time Autonomous Driving with Vision-Language-Action Models</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-14　|　来源：arxiv, deepseek_search</li>
+<li>作者：Xiangyu Huang, Zhenlin Hua, Qiaoan Shen, Han Zhou, Shounak Sural, Ragunathan Rajkumar</li>
+<li><strong>综合分 6.4</strong>　嵌入相关 0.25　质量 0.22　LLM: 相关9 新颖7 实验7 入门6</li>
+<li>备注: 20 pages, 12 figures, 5 numbered tables, including appendix. Project page: https://drivedistill.github.io/. Code: https:；实验关键词: nuscenes, bench2drive, github.com, project page；作者最高 h-index: 65</li>
+<li>📝 TL;DR：针对视觉语言动作（VLA）模型计算开销大、难以实时部署的问题，提出DriveDistill统一蒸馏框架，将时间关键的动作预测与可选的事后语言生成解耦，在保留驾驶与推理能力的同时压缩为轻量学生模型。在结构不同的SimLingo与OmniDrive上验证，视觉-语言推理分别加速4.5倍与8.1倍，纯视觉驾驶相对教师加速最高60.4倍与12.3倍。Bench2Drive上蒸馏后SimLingo驾驶得分87.08（教师87.75），推理17.48 ms/帧且支持事后语言解释；nuScenes上OmniDrive保持竞争性规划性能并提升语言评述质量。</li>
+<li>💡 理由：面向自动驾驶的VLA/多模态大模型到驾驶动作输出的蒸馏与实时化，契合plan_vlm_scene_behavior；加速比与驾驶得分保留的量化证据充分，可精读其解耦式设计。</li>
+<li><a href="https://arxiv.org/pdf/2612.21380">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.21380">arXiv</a> · <a href="https://github.com/jehrenstonemann/DriveDistill">代码</a></li>
+<li>摘要：Vision-Language-Action (VLA) models enable autonomous driving with interpretable language reasoning, yet their computational demands hinder real-time deployment. We introduce DriveDistill, a unified distillation framework that preserves driving and reasoning capabilities in lightweight student models while decoupling time-critical action prediction from optional post-hoc language generation. Validated across two structurally distinct VLAs, SimLingo and OmniDrive, DriveDistill achieves 4.5x and 8.1x faster vision-language inference, respectively, while accelerating vision-only driving by up to …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.21380</code> / <code>dislike</code></li>
+</ul>
+<h3>2. <a href="https://arxiv.org/abs/2612.04922">Coarse-to-Refine: Trajectory Self-Refinement in Single Autoregressive Pass for Driving VLA</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-03　|　来源：semantic_scholar</li>
+<li>作者：Can-Yu Chen, Yu-Guang Yang, Jian Pang, Zhe-Wen Tan, Cheng Chi, Chun-Yang Liu 等</li>
+<li><strong>综合分 6.4</strong>　嵌入相关 0.31　质量 0.05　LLM: 相关9 新颖7 实验8 入门6</li>
+<li>实验关键词: navsim；作者最高 h-index: 14</li>
+<li>📝 TL;DR：该论文研究驾驶视觉-语言-动作（VLA）模型中如何有效利用显式推理进行轨迹规划。作者提出 Coarse-to-Refine（C2R）框架：模型先预测一条粗糙轨迹，对该轨迹进行显式推理，再在同一次自回归前向过程中输出精细化轨迹，从而无需多轮测试时思考即可完成自我修正；该形式同时提升模仿学习效果，并使强化学习能够利用推理内容进一步优化。在 NAVSIM v1、NAVSIM v2 与 NavHard 基准上分别取得 92.1 PDMS、90.4 EPDMS† 与 49.6 EPDMS，均为当时最优。</li>
+<li>💡 理由：该工作将视觉语言模型从多视角驾驶场景直接映射到自车规划轨迹并在基准上验证，属于 VLM-场景到行为/轨迹的子方向；其推理内容用于细化轨迹，但与基元库增量扩展无关。</li>
+<li><a href="https://arxiv.org/pdf/2612.04922">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.04922">arXiv</a></li>
+<li>摘要：Vision-language-action (VLA) models have emerged as a promising paradigm for autonomous driving trajectory planning. While explicit test-time thinking has driven mainstream progress in Large Language Models (LLMs), how to effectively utilize reasoning in driving VLA remains unsettled. We revisit this gap through Coarse-to-Refine (C2R), a trajectory self-refinement framework for driving VLA that completes refinement in a single autoregressive pass. C2R first predicts a coarse trajectory, performs explicit reasoning over it, and then generates a refined trajectory autoregressively. We show that …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.04922</code> / <code>dislike</code></li>
+</ul>
+<h3>3. <a href="https://arxiv.org/abs/2612.03231">Abductive Real-Crash Elicitation for Egocentric Safe Planning</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：2026-12-02　|　来源：semantic_scholar</li>
+<li>作者：Lei-Lei Li, Yi-Bo Yuan, Xu Zhang, Hao-Jie Wei, Hai-Tao Qian, Hao-Wen Wang 等</li>
+<li><strong>综合分 6.2</strong>　嵌入相关 0.42　质量 0.07　LLM: 相关8 新颖8 实验7 入门5</li>
+<li>实验关键词: closed-loop；作者最高 h-index: 20</li>
+<li>📝 TL;DR：论文针对自动驾驶安全规划中合成扰动缺乏真实事故因果、导致错误归因与过度制动的问题，提出 Adversa-Plan 框架。方法从第一视角真实碰撞视频中提取事故原因、类别与预防描述，初始化规划引导的事故记忆库，并通过溯因修正更新，注入高风险动作进行反事实闭环规划优化；推理阶段记忆可自演化以适应跨场景测试。在多个挑战性基准上取得最优性能，并提升了危险驾驶情境的因果可解释性。</li>
+<li>💡 理由：契合 plan_llm_primitive：以事故知识记忆与自反思驱动规划器的增量式行为优化，属知识驱动决策与记忆反思路线。值得精读的是真实碰撞因果假设与反事实闭环优化的结合方式，但合成危险动作到真实安全性的迁移仍待验证。</li>
+<li><a href="https://arxiv.org/pdf/2612.03231">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.03231">arXiv</a></li>
+<li>摘要：The pursuit of zero accidents has always been the relentless goal of self-driving systems. Recent efforts are almost immersed in long-tailed and safety-critical scenarios, learning defensive driving strategies via self-reflection on failures generated by synthetic perturbations. Nevertheless, these perturbations often lack real-world crash causality, producing seemingly dangerous actions that can lead the planner to misattribute failures. This mismatch can undermine reflection and even cause safety paradoxes such as excessive braking in benign situations. Thus, we extract causal hypotheses fro…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.03231</code> / <code>dislike</code></li>
+</ul>
+<h3>4. <a href="https://arxiv.org/abs/2612.22840">Reins: Agentic Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：2026-12-14　|　来源：arxiv, deepseek_search</li>
+<li>作者：Ellington Kirby, Elias Ramzi, Éloi Zablocki, Monika Wysoczanska, Amaia Cardiel, Andrei Bursuc 等</li>
+<li><strong>综合分 6.1</strong>　嵌入相关 0.32　质量 0.11　LLM: 相关8 新颖8 实验7 入门6</li>
+<li>备注: Project page: https://valeoai.github.io/Reins/ ; code: https://github.com/valeoai/Reins；实验关键词: carla, bench2drive, closed-loop, github.com, project page；作者最高 h-index: 29</li>
+<li>📝 TL;DR：本文提出 Reins 框架，研究通用智能体能否仅凭传感器输入在闭环中驾驶。智能体查看摄像头图像、调用感知工具、自行编写代码，并最终输出自车行驶轨迹，在 CARLA 的闭环基准上与传统端到端方法同场评测。在 Bench2Drive 上，其相机单模态结果超过此前方法，包括 GPT-6.2 Sol、Claude Opus 5.5 等智能体基线；在 Fail2Drive 长尾场景上，其取得新 SOTA，并领先所有仅依赖传感器（含激光雷达）的方法。使用特权感知后，各智能体几乎都能完美驾驶。作者强调：控制器如何执行轨迹，比提升感知水平更关键。</li>
+<li>💡 理由：该工作将 LLM 智能体作为自动驾驶规划决策主体，通过代码编写与工具调用驱动轨迹输出，契合“大模型驱动行为基元扩展”子方向；但它偏智能体式闭环决策框架，未显式构建可增量扩展的驾驶基元库。Bench2Drive 和 Fail2Drive 的闭环结果值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2612.22840">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.22840">arXiv</a> · <a href="https://github.com/valeoai/Reins">代码</a></li>
+<li>摘要：Agents autonomously write software and run experiments, yet struggle to drive, a skill most humans learn in hours. We show that with a simple harness and access to tools, they drive competitively from sensor inputs alone. To evaluate Agentic Autonomous Driving, Reins runs a general-purpose agent on existing closed-loop driving benchmarks: the agent looks at the cameras, calls perception tools, writes its own code, and commits to a driving trajectory. In the CARLA simulator, Gemini 4 Neon sets a new camera-only state-of-the-art result on Bench2Drive ahead of GPT-6.2 Sol and Claude Opus 5.5, and…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.22840</code> / <code>dislike</code></li>
+</ul>
+<h3>5. <a href="https://arxiv.org/abs/2612.05416">UniCORN: Unified Vision-Centric 4D Occupancy Forecasting and ReasoNing for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-03　|　来源：semantic_scholar</li>
+<li>作者：Yu-Xiang Yang, Jia-Ru Zhong, Huai-Yuan Xu, Jun-Liang Chen, Yi Wang, Lap-pui Chau</li>
+<li><strong>综合分 5.8</strong>　嵌入相关 0.45　质量 0.08　LLM: 相关7 新颖8 实验7 入门5</li>
+<li>实验关键词: nuscenes；作者最高 h-index: 21</li>
+<li>📝 TL;DR：本文针对4D占据预测与视觉语言推理长期割裂的问题，提出 UniCORN 框架，通过语义引导交互模块把4D几何表征与文本语义对齐到统一隐空间，在单一 VLM 内同时完成4D场景动态理解与因果推理。为支撑训练与标准化评测，作者构建了 DriveReason-4D，这是首个面向未来演化的时序4D VQA 基准，含超过10.2万条带人工校验思维链的问答对，要求模型仅凭历史多视角观测推理未来场景变化。在 nuScenes、OpenOccupancy 与 DriveReason-4D 上的实验显示，模型在4D占据预测与未来场景推理两项任务上均达到相当或更优表现。</li>
+<li>💡 理由：该工作把多视角驾驶场景映射为场景理解与未来推理输出，与 VLM 驱动场景-行为映射子方向契合，但最终输出是占据预测与问答而非行为基元或轨迹，属于较强相关但非直接命中，其 DriveReason-4D 基准值得精读参考。</li>
+<li><a href="https://arxiv.org/pdf/2612.05416">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.05416">arXiv</a></li>
+<li>摘要：Understanding and reasoning about 3D environmental dynamics of diverse traffic scenes are both critical for safe navigation in autonomous driving. Existing priors can solely understand spatio temporal dynamics by a 4D occupancy forecaster, or ratiocinate 3D scenarios using a Vision-Language Model (VLM), with these two functionalities confined to separate systems. To bridge this divide, we propose UniCORN, a vision-centric framework that unifies 4D perception and reasoning within a consolidated VLM. By aligning 4D geometric representation and textual semantics into a shared latent space using a…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.05416</code> / <code>dislike</code></li>
+</ul>
+<h2>运动控制（3）</h2>
+<h3>6. <a href="https://doi.org/10.1109/access.2026.3763839">Dynamic Velocity Vector Potential Field Model Predictive Control for Vehicle Tracking With Dynamic Obstacle Avoidance</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-01-01　|　来源：deepseek_search</li>
+<li>作者：LingLi Yu, Chengxiang Peng, Chen Li, JianZhi Zhou</li>
+<li><strong>综合分 6.4</strong>　嵌入相关 0.35　质量 0.00　LLM: 相关9 新颖7 实验8 入门5</li>
+<li>📝 TL;DR：针对复杂动态驾驶环境下的路径跟踪与动态避障，本文提出动态速度矢量势场模型预测控制（DVVPF-MPC）框架：将障碍物速度、车辆行驶方向、可调影响范围与体积修正耦合为时空势场，在规划层用其横向梯度预修正参考路径点，在控制层将沿预测轨迹的势场值以自适应权重纳入代价函数，并用 RBF 网络补偿实际车辆与理想运动学模型的横摆角速度偏差。动态障碍实验中各场景 20/20 次试验全部成功，而静态势场基线与消融速度项的变体分别为 0/20 与 1/20；快速切入场景 5/5 成功避让，仅规划与固定权重的变体全部失败，且在保持或减小横向偏差的同时获得更大安全间距。</li>
+<li>💡 理由：面向真实车辆的 MPC 路径跟踪与动态避障，属于 ctrl_mpc 核心范畴，速度感知势场同时嵌入规划层与控制层、并有 RBF 偏差补偿和系统的消融与多种子对照实验，证据充分，值得精读。</li>
+<li><a href="https://ieeexplore.ieee.org/stampPDF/getPDF.jsp?tp=&amp;arnumber=11844543&amp;ref=">PDF (published)</a> · <a href="https://doi.org/10.1109/access.2026.3763839">DOI</a></li>
+<li>摘要：Dynamic Velocity Vector Potential Field Model Predictive Control for Vehicle Tracking With Dynamic Obstacle Avoidance</li>
+</ul>
+<p>Conventional path-tracking methods encounter difficulties in complex, dynamic driving environments. This paper proposes a Dynamic Velocity Vector Potential Field-based Model Predictive Control (DVVPF-MPC) framework for vehicle tracking with dynamic obstacle avoidance. The DVVPF couples the obstacle velocity, the vehicle travel angle, adjustable influence ranges, and volumetric corrections into a spatiotemporal field, embedded at two levels: the field’s lateral gradient pre-cor…
+- 反馈：<code>python -m paper_radar feedback like doi:10.1109/access.2026.3763839</code> / <code>dislike</code></p>
+<h3>7. <a href="https://doi.org/10.1002/javs.70005">Sampling‐Based Nonlinear Model Predictive Control for Extreme All‐Terrain Autonomous Mobility: Is it Better to be Fast or Exact?</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-13　|　来源：openalex</li>
+<li>作者：James R. Baxter, Junsik Eom, Rishitha Paga, Bogdan I. Epureanu, Paramsothy Jayakumar, Tulga Ersal</li>
+<li><strong>综合分 6.1</strong>　嵌入相关 0.25　质量 0.00　LLM: 相关9 新颖6 实验8 入门4</li>
+<li>📝 TL;DR：本文研究极端越野地形下采样型非线性MPC规划器中样本预算的分配权衡：把算力用于更快更新还是更精确求解。以All-Terrain Autonomy规划器为对象，分析GPU加速优化器调参对闭环性能的影响，发现计算量等效时提高控制频率优于增加采样数，且通过降低模型精度换取更新频率在极端场景下并不划算，建议更新率约50 Hz以上、25 Hz为实时下限。并在湿滑多岩石沟壑与60%坡度松土坡两个新场地开展实车实验，验证该规划器在极端越野机动中的性能。</li>
+<li>💡 理由：聚焦越野地面车辆的采样型非线性MPC规划器调参与实车部署，符合ctrl_mpc（实时嵌入式部署与越野地形），对控制频率阈值与模型精度权衡给出明确结论，值得精读。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421f4f848d228226f/10.1002/javs.70005">WebVPN</a> · <a href="https://doi.org/10.1002/javs.70005">DOI</a></li>
+<li>摘要：This paper analyzes the tradeoff between allocating samples for faster update rates or more‐exact solutions when sampling‐based model predictive control (MPC) planners are used in extreme off‐road mobility applications. For autonomous vehicles to traverse rugged off‐road terrain, their planners must safely push the physical platforms to their limits. Many state‐of‐the‐art planners, even those designed for off‐road terrain, are unable to simultaneously provide extreme mobility and safety in this domain. The All‐Terrain Autonomy planner was specifically created for highly dynamic navigation on r…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1002/javs.70005</code> / <code>dislike</code></li>
+</ul>
+<h3>8. <a href="https://doi.org/10.3390/vehicles8120332">Actuator-Dynamics-Aware LTV-MPC for Path Tracking in Low-Speed Automatic Parking</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-11　|　来源：semantic_scholar</li>
+<li>作者：Cheng-Rui Zhang</li>
+<li><strong>综合分 5.9</strong>　嵌入相关 0.26　质量 0.00　LLM: 相关9 新颖6 实验7 入门5</li>
+<li>实验关键词: closed-loop</li>
+<li>📝 TL;DR：针对自动泊车低速路径跟踪中转向执行器动态与车身边界被当作外部检查的问题，提出执行器动力学感知的线性时变MPC（AA-LTV-MPC）：在误差状态预测模型中加入指令转角与一阶转向执行器状态，保留参考递推的仿射项，并采用后轴运动学自行车模型。垂直、平行与窄车位测试的横向RMSE分别为0.0029、0.0148、0.0029 m，2.5 m车位无碰撞且最小车身间隙0.285 m。执行器时间常数0.02–0.20 s时AA-LTV-MPC的RMSE仅从0.0030变到0.0028 m，而标准LTV-MPC从0.0016增至2.604 m；3–5 km/h变速参考</li>
+<li>💡 理由：属于MPC路径跟踪与控制器实时部署（ctrl_mpc），执行器状态建模、鲁棒性对比与毫秒级计算时间均有量化证据，可精读；但仅限低速泊车仿真，缺少实车验证。</li>
+<li><a href="https://www.mdpi.com/2624-8921/8/12/332/pdf">PDF</a> · <a href="https://doi.org/10.3390/vehicles8120332">DOI</a></li>
+<li>摘要：Automatic parking controllers often treat steering response and vehicle-body boundaries as external checks. This study develops an actuator-aware linear time-varying model predictive control (AA-LTV-MPC) scheme in which the commanded angle and a first-order steering-actuator state are included in a reference-linearized error-state prediction model. The predictor is linearized about the local reference pose and reference steering angle, and the affine term associated with discrete reference propagation is retained. A rear-axle kinematic bicycle model is used for both prediction and closed-loop …</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.3390/vehicles8120332</code> / <code>dislike</code></li>
+</ul>
+<h2>场景生成（4）</h2>
+<h3>9. <a href="https://doi.org/10.26599/jicv.2026.9210120">From Traffic Semantics to Collision Anchors: Reorienting Diffusion Priors for Safety-Critical Scenario Generation in Autonomous Driving</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：2026-12-14　|　来源：openalex</li>
+<li>作者：Changhang Tian, Shenhao Xu, Tongjun Li, Puyan Huang, Huabo Lu, Haiyang Yu 等</li>
+<li><strong>综合分 7.5</strong>　嵌入相关 1.00　质量 0.00　LLM: 相关9 新颖8 实验8 入门5</li>
+<li>实验关键词: navsim, closed-loop</li>
+<li>📝 TL;DR：针对自动驾驶安全关键场景生成中“攻击哪辆车、如何运动”两个耦合决策，提出统一流程：用视觉语言模型依据红绿灯、运动趋势与场景上下文对目标车辆排序，用碰撞锚点条件扩散生成器引导冻结的自然驾驶先验，并结合碰撞、接近、多样性与平滑损失；由NHTSA碰撞锚点蒸馏得到的对抗轨迹头把迭代搜索替换为单次生成。在NavSim上，碰撞诱导率提升至69.50%，推理时间由4.2秒降至46毫秒，最小TTC达1.83秒且保持运动学可行性。</li>
+<li>💡 理由：与scen_adversarial中的车辆约束下安全关键对抗场景生成高度契合，融合VLM目标选择、扩散基底与碰撞锚点蒸馏，量化结果与运动学可行性验证明确，值得精读。</li>
+<li><a href="https://www.sciopen.com/local/article_pdf/10.26599/JICV.2026.9210120.pdf">PDF</a> · <a href="https://doi.org/10.26599/jicv.2026.9210120">DOI</a></li>
+<li>摘要：Synthesizing safety-critical scenarios to expose autonomous driving planner failures requires two coupled decisions: which vehicle to attack and how it should move. Existing methods use geometric heuristics for target selection and generators trained for natural driving, limiting realism and severity. We propose a pipeline unifying semantic target selection, adversarial trajectory generation, closed-loop danger evaluation, and efficient reuse. A Vision-Language Model ranks targets by traffic lights, motion trends, and scene context, reducing visual hallucination and numerical blindness. An anc…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.26599/jicv.2026.9210120</code> / <code>dislike</code></li>
+</ul>
+<h3>10. <a href="https://arxiv.org/abs/2612.03708">DriveForge: An Open Foundation for Multi-Camera Driving Video Synthesis and Real-Time Simulation</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-02　|　来源：semantic_scholar</li>
+<li>作者：Tian-Le Chen, Yi-Zao Tang, Jun-Hao Wang, Su-Zhe Xu, Yi-Yang Tian, Qi-Yu Dai 等</li>
+<li><strong>综合分 6.5</strong>　嵌入相关 0.50　质量 0.04　LLM: 相关9 新颖7 实验7 入门5</li>
+<li>作者最高 h-index: 11</li>
+<li>📝 TL;DR：本文针对自动驾驶策略训练与评测缺少同时支持可控数据合成和实时多相机仿真的开源生成引擎这一问题，提出 DriveForge 多相机驾驶视频生成模型族。方法从预训练视频扩散模型出发，引入多相机建模与驾驶专用条件构造双向世界模型，再通过蒸馏将能力迁移到因果模型。作者展示了长尾场景合成、场景编辑与实时交互式视频生成等应用，并在三个驾驶数据集验证集上取得 FID、FVD 领先。</li>
+<li>💡 理由：面向自动驾驶的扩散式多相机动态场景生成与仿真，并覆盖稀有场景合成和场景编辑，与 scen_diffusion 高度吻合；开源模型族和蒸馏到因果模型的实时性是值得精读的证据。</li>
+<li><a href="https://arxiv.org/pdf/2612.03708">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.03708">arXiv</a></li>
+<li>摘要：Scalable training and evaluation of autonomous driving policies call for generative engines that support both controllable data synthesis and high-fidelity, real-time multi-camera simulation. Yet few open models jointly provide these capabilities. To address this gap, we introduce DriveForge, a multi-camera driving video model family supporting high-fidelity autoregressive video generation. Starting from a pre-trained video diffusion model, DriveForge incorporates multi-camera modeling and driving-specific conditioning to construct a bidirectional world model, then transfers these capabilities…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.03708</code> / <code>dislike</code></li>
+</ul>
+<h3>11. <a href="https://arxiv.org/abs/2612.04169">DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-02　|　来源：semantic_scholar</li>
+<li>作者：Minseop Kwak, Hyelin Nam, Yun-Hao Luo, Praveen Abbaraju, S. Kundu, Seungryong Kim 等</li>
+<li><strong>综合分 5.9</strong>　嵌入相关 0.25　质量 0.05　LLM: 相关8 新颖8 实验7 入门6</li>
+<li>实验关键词: closed-loop, project page；作者最高 h-index: 14</li>
+<li>📝 TL;DR：针对驾驶视频生成中静态世界与自车运动欠指定、帧级记忆迅速膨胀且无法区分实例归属的问题，提出以代码定义积木世界为条件的驾驶视频扩散模型DriveBlox，由闭环编码智能体从单张图像或视频构建可控世界抽象。该表示稠密指定实例运动与自车轨迹，并支持实例级KV缓存：每个实例的token在其最完整观测时缓存，并在其再现位置重新嵌入。实验显示其在实例位置与自车运动控制上最准确、视觉质量具竞争力，能可信生成甩尾等未见机动，并显著提升重现车辆的身份一致性。</li>
+<li>💡 理由：面向驾驶场景生成的扩散模型（scen_diffusion），具备可控世界抽象与实例级记忆机制，与该子方向匹配；但更偏视频渲染而非多智能体轨迹仿真，可作为场景生成补充精读。</li>
+<li><a href="https://arxiv.org/pdf/2612.04169">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.04169">arXiv</a></li>
+<li>摘要：Video generative models promise driving simulators that can render arbitrary traffic scenarios, but this requires both precise control over the scene and consistency across long rollouts. Existing driving generators condition only on traffic participants and road layout, leaving the static world, and with it the ego motion, underspecified, while frame-level memories grow quickly and cannot tell which cached tokens belong to which instance. We present DriveBlox, a driving video diffusion model conditioned on a code-defined blocks world, a controllable abstraction of the world defined in code th…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.04169</code> / <code>dislike</code></li>
+</ul>
+<h3>12. <a href="https://arxiv.org/abs/2612.10382">Counterfactual Reward Learning for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：场景生成 / 场景数据管理、标注与后处理　|　日期：2026-12-07　|　来源：semantic_scholar</li>
+<li>作者：Eray Çakar, Shadi S. Hamdan, Jia-Zhi Yang, Tianyu Li, Hong-Yang Li, F. Güney</li>
+<li><strong>综合分 4.6</strong>　嵌入相关 0.45　质量 0.07　LLM: 相关5 新颖6 实验6 入门5</li>
+<li>实验关键词: carla；作者最高 h-index: 18</li>
+<li>📝 TL;DR：本文关注如何在真实驾驶视频中评估驾驶行为质量，且不依赖仿真特权信息或未来帧预测。作者在 CARLA 中构建反事实驾驶场景数据集 COCA，覆盖从专家操作到交通违规与碰撞的多种行为，并训练奖励预测模型 RELACS，直接从视觉观测打分。实验表明，尽管仅用合成数据训练，RELACS 仍能泛化到真实驾驶场景，并可通过筛选高质量数据子集用于数据管理，在下游驾驶性能上保持有效。</li>
+<li>💡 理由：核心是反事实场景数据集的构建与基于视觉的奖励评估，用于驾驶数据筛选与治理，与场景数据管理子方向部分匹配，但不涉及场景描述语言、标注工具链或场景挖掘的完整流程，属于边缘相关。</li>
+<li><a href="https://arxiv.org/pdf/2612.10382">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.10382">arXiv</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：Assessing the quality of driving behavior is a key capability for autonomous driving. Existing methods are typically designed in simulation and rely on privileged information, making them inapplicable to real-world driving videos. Recent work infers rewards from videos as a byproduct of video prediction, but such models often conflate inherent uncertainty with undesirable behavior. To ensure robustness across a wide range of driving behaviors, from expert maneuvers to traffic violations and collisions, we construct Counterfactual CARLA (COCA), a dataset of counterfactual driving scenarios in C…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.10382</code> / <code>dislike</code></li>
+</ul></body>
