@@ -1,0 +1,155 @@
+<!doctype html><meta charset='utf-8'><title>Paper Radar 2026-12-25</title><body style='max-width:900px;margin:auto;font-family:sans-serif;line-height:1.6'><h1>📡 Paper Radar 日报 2026-12-25</h1>
+<blockquote>
+<p>来源召回：{'arxiv': 534, 'openalex': 52, '期刊:T-ITS': 0, '期刊:T-IV': 0, '期刊:RA-L': 15, '期刊:T-RO': 0, '期刊:IJRR': 1, '期刊:TVT': 0, '期刊:TCST': 0, '期刊:T-MECH': 0, '期刊:Automatica': 52, '期刊:VSD': 6, '期刊:CEP': 14, '期刊:Transportation Research Part C': 20, '期刊:COMMTR': 5, '期刊:IEEE OJCSYS': 0, '期刊:Journal of Field Robotics': 5, '期刊:IEEE Transactions on Field Robotics': 0, '期刊:Annual Reviews in Control': 0, '期刊:机械工程学报': 0, '期刊:汽车工程': 0, '期刊:中国公路学报': 0, '期刊:兵工学报': 0, '期刊:自动化学报': 0, '期刊:北京理工大学学报': 0, 'journals': 118, 'semantic_scholar': 130, 'RSS:中国公路学报': 0, 'rss': 0, 'deepseek_search': 117, 'citations': 0}　→ 去重后 605　→ 嵌入预筛 40　→ 推送 12　|　嵌入: tfidf　评分: LLM(deepseek-flash)</p>
+</blockquote>
+<p>基础检索范围：2026-12-22 至 2026-12-25。</p>
+<h2>运动规划（4）</h2>
+<h3>1. <a href="https://arxiv.org/abs/2602.20794">VGGDrive: Empowering Vision-Language Models with Cross-View Geometric Grounding for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-06-01　|　来源：deepseek_search</li>
+<li>作者：Jie Wang, Guang Li, Zhijian Huang, Chenxu Dang, Hangjun Ye, Yahong Han 等</li>
+<li><strong>综合分 7.4</strong>　嵌入相关 0.63　质量 0.50　LLM: 相关9 新颖7 实验7 入门6</li>
+<li>刊会: CVPR；作者最高 h-index: 15</li>
+<li>📝 TL;DR：针对现有视觉语言模型（VLM）缺乏跨视角 3D 几何建模能力、在自动驾驶任务上表现受限的问题，提出 VGGDrive。该方法通过即插即用的跨视角 3D 几何赋能模块（CVGE），以分层自适应注入的方式，把冻结 3D 基础模型的跨视角几何特征融入 VLM 的 2D 视觉特征，并解耦基础 VLM 架构。在跨视角风险感知、运动预测、轨迹规划等五个自动驾驶基准上，它都提升了 VLM 的性能。</li>
+<li>💡 理由：论文把 VLM 与 3D 几何特征结合，用于驾驶场景理解和轨迹规划，契合“视觉语言大模型-场景行为映射”子方向；它在五个驾驶基准（包括轨迹规划）上的评测可作为精读证据。</li>
+<li><a href="https://arxiv.org/pdf/2602.20794">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2602.20794">arXiv</a> · <a href="https://doi.org/10.1109/cvpr54509.2026.01024">DOI</a></li>
+<li>摘要：The significance of cross-view 3D geometric modeling capabilities for autonomous driving is self-evident, yet existing Vision-Language Models (VLMs) inherently lack this capability, resulting in their mediocre performance. While some promising approaches attempt to mitigate this by constructing Q&amp;A data for auxiliary training, they still fail to fundamentally equip VLMs with the ability to comprehensively handle diverse evaluation protocols. We thus chart a new course, advocating for the infusion of VLMs with the cross-view geometric grounding of mature 3D foundation models, closing this criti…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2602.20794</code> / <code>dislike</code></li>
+</ul>
+<h3>2. <a href="https://arxiv.org/abs/2512.06112">WAM-Flow: Parallel Coarse-to-Fine Motion Planning via Discrete Flow Matching for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-06-01　|　来源：deepseek_search</li>
+<li>作者：Yifang Xu, Jiahao Cui, Zhihao Zhu, Hanlin Shang, Shan Luan, Mingwang Xu 等</li>
+<li><strong>综合分 7.0</strong>　嵌入相关 0.31　质量 0.48　LLM: 相关9 新颖8 实验7 入门5</li>
+<li>刊会: CVPR；实验关键词: navsim, closed-loop；作者最高 h-index: 11</li>
+<li>📝 TL;DR：将自车轨迹规划建模为结构化 token 空间上的离散流匹配，提出 VLA 模型 WAM-Flow，采用全并行双向去噪实现由粗到精轨迹精化，支持算力-精度可调。方法含度量对齐数值 tokenizer（三元组 margin 学习保留标量几何）、几何感知流目标及集成安全、进度、舒适奖励的仿真引导 GRPO 对齐，并将自回归主干 Janus-1.5B 适配为非因果流模型。NAVSIM v1 闭环测试中 1 步推理达 89.1 PDMS、5 步达 90.3 PDMS，优于自回归与扩散 VLA 基线。</li>
+<li>💡 理由：以视觉-语言-动作大模型直接将驾驶场景映射为轨迹并做端到端规划，契合 VLM/多模态大模型驱动行为与轨迹子方向，且有 NAVSIM 闭环量化对比支撑精读。</li>
+<li><a href="https://arxiv.org/pdf/2512.06112">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2512.06112">arXiv</a> · <a href="https://doi.org/10.1109/cvpr54509.2026.02325">DOI</a></li>
+<li>摘要：We introduce WAM-Flow, a vision–language–action (VLA) model that casts ego-trajectory planning as discrete flow matching over a structured token space. In contrast to autoregressive decoders, WAM-Flow performs fully parallel, bidirectional denoising, enabling coarse-to-fine refinement with a tunable compute–accuracy trade-off. Specifically, the approach combines a metric-aligned numerical tokenizer that preserves scalar geometry via triplet-margin learning, a geometry-aware flow objective and a simulator-guided GRPO alignment that integrates safety, ego progress, and comfort rewards while reta…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2512.06112</code> / <code>dislike</code></li>
+</ul>
+<h3>3. <a href="https://arxiv.org/abs/2603.01441">Unifying Language-Action Understanding and Generation for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-06-01　|　来源：deepseek_search</li>
+<li>作者：Xinyang Wang, Qian Liu, Wenjie Ding, Zhao Yang, Wei Li, Chang Liu 等</li>
+<li><strong>综合分 6.8</strong>　嵌入相关 0.51　质量 0.13　LLM: 相关9 新颖8 实验7 入门4</li>
+<li>实验关键词: closed-loop, github.com, code will be；作者最高 h-index: 29</li>
+<li>📝 TL;DR：针对自动驾驶VLA中语言指令与动作输出错位、自回归动作生成低效的问题，提出LinkVLA：将语言与动作token统一到共享离散码本，并以轨迹到描述文本的辅助理解目标建立双向语言-动作映射。动作解码采用两步粗到细生成，替代逐步自回归，节省86%推理时间。闭环驾驶基准上，指令跟随准确率和驾驶性能均有提升且延迟降低；代码将开源。</li>
+<li>💡 理由：直接研究自动驾驶端到端VLA的场景/语言理解到轨迹动作生成，属于plan_vlm_scene_behavior核心范围；共享码本与粗到细解码有方法新意，闭环基准和86%时延收益值得关注。</li>
+<li><a href="https://arxiv.org/pdf/2603.01441">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2603.01441">arXiv</a> · <a href="https://doi.org/10.1109/cvpr54509.2026.02351">DOI</a> · <a href="https://github.com/x1nyangwang/Link-VLA">代码</a></li>
+<li>摘要：Vision-Language-Action (VLA) models are emerging as a promising paradigm for end-to-end autonomous driving, valued for their potential to leverage world knowledge and reason about complex driving scenes. However, existing methods suffer from two critical limitations: a persistent misalignment between language instructions and action outputs, and the inherent inefficiency of typical autoregressive action generation. In this paper, we introduce LinkVLA, a novel architecture that directly addresses these challenges to enhance both alignment and efficiency. First, we establish a structural link by…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2603.01441</code> / <code>dislike</code></li>
+</ul>
+<h3>4. <a href="https://arxiv.org/abs/2611.31240">Pruning Autonomous Driving VLAs: What to Preserve for Reasoning and Action - Thank you for making 35 years of open science possible</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 5.6</strong>　嵌入相关 0.52　质量 0.05　LLM: 相关7 新颖6 实验7 入门4</li>
+<li>实验关键词: closed-loop；作者最高 h-index: 13</li>
+<li>📝 TL;DR：本文研究自动驾驶推理型VLA模型的结构化剪枝，目标是降低链式因果推理与迭代去噪动作生成带来的显存和计算开销，同时保留场景理解与轨迹预测能力。作者分析VLM骨干中推理重要参数与动作生成重要参数仅部分对齐，强调需跨训练目标和架构组件评估剪枝重要性。摘要片段未给出完整实验设置与量化结果，需查看全文确认剪枝比例、性能保持和实时性。</li>
+<li>💡 理由：面向自动驾驶VLA的推理与动作生成，属于VLM/多模态大模型到驾驶行为与轨迹的映射范畴，但重点是模型压缩而非场景-行为映射本身，因此相关性中等偏上。</li>
+<li><a href="https://arxiv.org/pdf/2611.31240">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2611.31240">arXiv</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：Reasoning vision–language–action (VLA) models for autonomous driving use chain-of-thought (CoT) reasoning to guide action generation, but incur substantial memory and computational costs. We study structured pruning for these models, focusing on preserving both scene understanding and trajectory prediction.
+Reasoning vision–language–action (VLA) models for autonomous driving (NVIDIA et al., 2025c; Zhou et al., 2025; Fu et al., 2025; Yuan et al., 2026) extend action prediction with explicit chain-of-thought (CoT) reasoning (Wei et al., 2022) to understand complex driving situations and explain …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2611.31240</code> / <code>dislike</code></li>
+</ul>
+<h2>场景生成（8）</h2>
+<h3>5. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0968090X26007242">Physics-constrained generation of adversarial observations for trajectory predictor robustness testing</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 7.2</strong>　嵌入相关 1.00　质量 0.00　LLM: 相关9 新颖7 实验7 入门5</li>
+<li>📝 TL;DR：该文研究自动驾驶轨迹预测器的鲁棒性测试问题：现有对抗观测生成方法多将车辆物理约束作为软正则或事后修正，导致攻击成功率与运动学可行性之间难以兼顾，且高维时序复杂性易引发长尾场景下的模式崩溃。作者提出物理约束下的对抗观测生成框架，使生成的对抗历史轨迹在满足车辆运动学一致性的同时保持攻击效力并与行为合理性兼容。摘要未给出完整量化指标，验证主要围绕轨迹预测器的鲁棒性评估与长尾场景多样性展开，适用于以物理可行的对抗观测开展安全测试的场景。</li>
+<li>💡 理由：论文直接面向自动驾驶轨迹预测器的鲁棒性测试，核心贡献是在车辆运动学可行性约束下生成对抗观测轨迹，属于车辆约束下的对抗安全关键测试场景生成，与 scen_adversarial 高度契合。值得精读其如何以硬约束替代软正则/事后修正，以及缓解长尾模式崩溃的生成机制。</li>
+<li>摘要：Trajectory prediction is crucial for safe autonomous driving, but robustness testing depends strongly on the effectiveness and kinematic feasibility of the adversarial observation histories supplied to predictors. Existing methods generally treat physical constraints as soft regularization or post-hoc corrections, leading to a trade-off between attack efficacy and feasibility. Moreover, high-dimensional temporal complexity often causes mode collapse in long-tail scenarios, limiting assessment diversity. To address these challenges,... kinematic consistency,
+ these models are often susceptible …</li>
+<li>反馈：<code>python -m paper_radar feedback like title:physics constrained generation of adversarial observations for trajectory predictor robustness testing</code> / <code>dislike</code></li>
+</ul>
+<h3>6. <a href="https://arxiv.org/abs/2612.40652">Inferring counterfactual traffic worlds under heterogeneous driving styles: A diverse interactive world model</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-24　|　来源：arxiv, deepseek_search</li>
+<li>作者：Jipu Li, Shan Tian, Marco Diana, Ye Li, Helai Huang, Zhongbin Luo</li>
+<li><strong>综合分 6.8</strong>　嵌入相关 0.54　质量 0.00　LLM: 相关9 新颖8 实验8 入门4</li>
+<li>备注: 16 pages, 7 figures；实验关键词: waymo, closed-loop</li>
+<li>📝 TL;DR：针对自动驾驶闭环安全测试中多智能体交互与驾驶风格多样性建模不足，提出多样交互世界模型DIWM，用配对递归架构从共享先验同时演化事实与反事实交通世界，并通过双路径时空交互网络和风格调制模块生成异质控制。在Waymo Open Motion上提升事实精度、交互传播与虚假响应抑制，物理有效风格多样性提升三倍以上，并满足jerk约束。闭环测试中风格多样交通发现1.7–2.9倍制动规划器缺陷，结合4D渲染与视频扩散生成几何对齐反事实视频。</li>
+<li>💡 理由：核心是生成式交通世界模型与动态场景/反事实 rollout，直接服务自动驾驶安全测试，与scen_diffusion高度匹配；Waymo定量结果和闭环缺陷发现值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2612.40652">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.40652">arXiv</a></li>
+<li>摘要：World models enable closed-loop safety testing for autonomous driving, yet many video-oriented approaches do not explicitly model endogenous multi-agent interactions and persistent driving style heterogeneity, limiting authentic interaction diversity. We propose the Diverse Interactive World Model (DIWM), which uses a Paired Recursive Architecture to concurrently evolve factual and counterfactual traffic worlds from a shared prior state. Integrating a dual-pathway spatiotemporal interaction network and a compositional style modulation and control decomposition module, DIWM maps distinct style …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.40652</code> / <code>dislike</code></li>
+</ul>
+<h3>7. <a href="https://arxiv.org/abs/2610.02765">Localized Conformal Safety Monitoring with Vision-Language Models for Autonomous Driving - License: CC BY 4.0</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 6.1</strong>　嵌入相关 0.67　质量 0.15</li>
+<li>实验关键词: carla, closed-loop；作者最高 h-index: 41</li>
+<li>📝 TL;DR：（启发式）车辆约束下的对抗场景生成：Localized Conformal Safety Monitoring with Vision-Language Mod</li>
+<li>💡 理由：与「车辆约束下的对抗场景生成」的兴趣画像最接近。实验线索：carla、closed-loop</li>
+<li><a href="https://arxiv.org/pdf/2610.02765">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2610.02765">arXiv</a></li>
+<li>摘要：Localized Conformal Safety Monitoring with Vision-Language Models for Autonomous Driving
+Monitoring planned driving trajectories often requires estimating collision likelihood with actors whose motion depends on the ego vehicle. Existing classical approaches are often limited by the quality of their forecasting model. Vision-language models (VLMs) have shown promise in reasoning about the consequences of high-level actions, yet their approximate predictions are unsuitable for safety-critical applications such as autonomous driving. Conformal prediction (CP) has emerged as a data-driven framewo…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2610.02765</code> / <code>dislike</code></li>
+</ul>
+<h3>8. <a href="https://arxiv.org/abs/2602.22549">DrivePTS: A Progressive Learning Framework with Textual and Structural Enhancement for Driving Scene Generation</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 6.0</strong>　嵌入相关 0.88　质量 0.00　LLM: 相关8 新颖6 实验4 入门6</li>
+<li>📝 TL;DR：论文针对无高精地图的自动驾驶导航中复杂道路配置与特定交通场景数据稀缺问题，提出DrivePTS渐进学习框架，通过文本与结构增强来生成驾驶场景。方法属于基于扩散模型的可控交通场景合成，融合文本描述、相机参数和三维空间信息等条件输入，用于数据增强与仿真验证中的挑战场景构造。所给摘要未报告具体量化实验结果或消融细节，因此验证设置与性能结论需查阅全文确认。</li>
+<li>💡 理由：与scen_diffusion高度匹配：核心是利用扩散模型及文本、结构条件生成可控驾驶场景，服务数据增强和仿真测试；但摘要未明确动态多智能体轨迹生成或闭环仿真验证，需核对全文是否涉及车辆运动学约束与场景真实性评估。</li>
+<li><a href="https://arxiv.org/pdf/2602.22549">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2602.22549">arXiv</a></li>
+<li>摘要：DrivePTS: A Progressive Learning Framework with Textual and Structural Enhancement for Driving Scene Generation
+Autonomous driving technology has achieved significant progress in perception tasks, such as 3D multiple-object tracking (MOT) [1]–[3] and online local mapping (OLM) [4]–[7]. Furthermore, autonomous systems based on Vision Language Action (VLA) [8], [9] demonstrate strong potential. However, generic copilot systems without high-precision maps exhibit notable deficiencies in navigation, particularly in road selection and path planning under complex traffic scenarios. A critical bottle…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2602.22549</code> / <code>dislike</code></li>
+</ul>
+<h3>9. <a href="https://www.sciencedirect.com/science/article/abs/pii/S1568494626026128?via%3Dihub">Multi-agent simulation of naturalistic driving environments considering heterogeneous and interactive vehicle behaviors</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆运动学约束的场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 5.1</strong>　嵌入相关 0.45　质量 0.00　LLM: 相关7 新颖5 实验6 入门7</li>
+<li>实验关键词: sumo</li>
+<li>📝 TL;DR：研究如何生成考虑异质性和交互行为的自然驾驶多智能体仿真环境。采用两阶段遗传算法标定驾驶员行为参数，并用高斯混合模型刻画参数联合分布，以采样不同驾驶风格并构建可配置多智能体环境。使用真实轨迹数据验证，结果显示该框架比同质仿真设置和 SUMO 基线更准确地复现观测交通特征。属于多智能体交通仿真与场景生成，侧重行为层真实性而非车辆运动学约束。</li>
+<li>💡 理由：与 scen_kinematic_constrained 中“物理合理多智能体交通仿真”方向较匹配：通过标定跟驰/换道行为参数和 GMM 风格采样生成异质交通。论文未显式处理车辆动力学可行性约束，更偏行为层真实性，可精读其参数标定与验证设置。</li>
+<li>摘要：Highlights</li>
+<li>•A unified framework links vehicle-agent interaction to population heterogeneity.</li>
+<li>•GMM-based style sampling generates configurable multi-agent environments.
+Furthermore, driver-specific behavioral parameters are calibrated using a two-stage genetic algorithm, and their joint distribution is characterized through a Gaussian Mixture Model (GMM) to represent heterogeneous behavioral characteristics of vehicle agents. Experiments using real-world trajectory data show that the proposed framework simulates the observed traffic characteristics more accurately than both the homogeneous …</li>
+<li>反馈：<code>python -m paper_radar feedback like title:multi agent simulation of naturalistic driving environments considering heterogeneous and interactive vehicle behaviors</code> / <code>dislike</code></li>
+</ul>
+<h3>10. <a href="https://arxiv.org/abs/2612.40879">Applications of world models in autonomous driving</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-24　|　来源：arxiv, deepseek_search</li>
+<li>作者：Zhengxian Chen, Pengyi Xiao, Boqi Li, Jiwei Yang, Lechen Hu, Wenfeng Guo 等</li>
+<li><strong>综合分 4.9</strong>　嵌入相关 0.59　质量 0.00　LLM: 相关6 新颖4 实验7 入门8</li>
+<li>实验关键词: closed-loop</li>
+<li>📝 TL;DR：综述自动驾驶世界模型，按未来状态表示（传感器观测、结构化场景状态、潜状态）、rollout 机制及其在驾驶系统中的角色进行分类，讨论其用于数据生成、表示学习、仿真与规划的应用。文章指出动作条件预测与递归 rollout 需要分别评估，现有基准在视觉保真度、轨迹贴合度与闭环性能上存在差异，并建议报告“可信 rollout 地平线”，同时分析计算约束与预测可靠性对实时驾驶系统的影响。</li>
+<li>💡 理由：该文是综述，从生成与仿真角度讨论驾驶世界模型，可为场景生成和仿真方向提供框架性参考；但没有具体方法或实验，也未涉及车辆约束下的对抗或扩散式场景生成。</li>
+<li><a href="https://arxiv.org/pdf/2612.40879">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.40879">arXiv</a></li>
+<li>摘要：World models for autonomous driving predict how traffic scenes evolve and are increasingly used for data generation, representation learning, simulation and planning. The requirements for these applications vary considerably. A simulated driving sequence may provide useful training data yet offer little insight into how surrounding traffic would respond to an alternative manoeuvre. In this Review, we examine driving world models in terms of their future-state representations, rollout mechanisms and roles in the driving system. The choice between sensor observations, structured scene states and…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.40879</code> / <code>dislike</code></li>
+</ul>
+<h3>11. <a href="https://arxiv.org/abs/2612.40339">Motion from Doppler: Evaluating and Correcting Vehicle Motion in Dynamic Gaussian Splatting of Driving Scenes</a></h3>
+<ul>
+<li>子方向：场景生成 / 场景数据管理、标注与后处理　|　日期：2026-12-24　|　来源：arxiv</li>
+<li>作者：Jianyu Wang, Junchen Liu, Yinhe Li, Xuyuan Lin, Zeyu Li, Mingxuan Song 等</li>
+<li><strong>综合分 4.6</strong>　嵌入相关 0.34　质量 0.00　LLM: 相关5 新颖7 实验7 入门5</li>
+<li>备注: 36 pages, including supplementary material</li>
+<li>📝 TL;DR：针对动态高斯泼溅重建驾驶场景中车辆运动不可靠的问题，指出自监督方法虽可达29.9 dB PSNR，但车辆速度仅为真值的1-17%，且单目视线方向运动难观测、留出帧位于训练帧之间会掩盖误差。提出MoDo，用LiDAR轨迹与多普勒雷达速度融合初始化实例，并加入实例门控多普勒损失；在20个测试场景上，1-2秒预测误差减半，约束LiDAR轨迹约降三分之一，多普勒再降约三分之一。</li>
+<li>💡 理由：论文面向自动驾驶场景重建与车辆运动估计，涉及动态场景数据后处理与质量评估，但与场景生成、运动规划或控制的接口不完全一致，更接近scen_data_management，可关注其运动评估方法。</li>
+<li><a href="https://arxiv.org/pdf/2612.40339">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.40339">arXiv</a></li>
+<li>摘要：Dynamic Gaussian splatting reconstructs driving scenes that re-render convincingly, yet the reconstructed vehicles do not necessarily move correctly. On OmniHD-Scenes, three recent self-supervised methods achieve up to 29.9 dB PSNR on held-out frames while moving vehicles at only 1-17% of the ground-truth speed. The error remains hidden because a monocular camera can barely observe motion along its line of sight and held-out frames lie between training frames, which bound the position error. We evaluate motion causally: a reconstruction built from 3 s of history must extrapolate the next 1.9 s…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.40339</code> / <code>dislike</code></li>
+</ul>
+<h3>12. <a href="https://arxiv.org/abs/2612.38555">AutoSandbox: Driving Logs as Sandboxes for Efficient Reinforcement Learning of End-to-End Driving</a></h3>
+<ul>
+<li>子方向：场景生成 / 场景数据管理、标注与后处理　|　日期：2026-12-23　|　来源：arxiv, openalex, deepseek_search</li>
+<li>作者：Zhidong Wang, Qihang Huang, Yangang Ren, Zirui Li, Zhan Chen, Han Yu 等</li>
+<li><strong>综合分 4.6</strong>　嵌入相关 0.32　质量 0.09　LLM: 相关5 新颖7 实验6 入门6</li>
+<li>实验关键词: bench2drive, closed-loop；作者最高 h-index: 25</li>
+<li>📝 TL;DR：针对端到端驾驶模仿学习的分布偏移与专家偏差，提出AutoSandbox：将带标注驾驶日志编译为含反应式交通、可验证奖励与可重置状态的闭环任务，在特征空间渲染观测以降低RL交互成本；并用DMR-PPO在日志关键时刻前重启训练、把特权标注送入critic，给出偏差上界。在Bench2Drive上仅预训练感知骨干从零RL达75.9%成功率、90.4驾驶分数（24 GPU小时），对TransFuser++后训练将驾驶分数由84.2提升至89.8。</li>
+<li>💡 理由：核心是从自然驾驶日志中抽取可重置、可验证的任务并合成反应式交通，属场景挖掘与任务组织管理；但未涉及车辆运动学可行性约束，也非对抗场景生成，故与scr/scen系列仅部分匹配。</li>
+<li><a href="https://arxiv.org/pdf/2612.38555">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.38555">arXiv</a></li>
+<li>摘要：End-to-end autonomous driving is dominated by imitation of expert logs, a paradigm that suffers from distribution shift, causal confusion, and imperfect demonstrations. Reinforcement learning (RL) promises closed-loop robustness without inheriting expert biases, but remains constrained by the cost of closed-loop interaction at scale. We instead close the loop on the logs themselves: AutoSandbox compiles annotated driving logs into validated tasks with reactive traffic, verifiable rewards, and resettable states, rendering observations in the feature space to make large-scale closed-loop RL affo…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.38555</code> / <code>dislike</code></li>
+</ul></body>
