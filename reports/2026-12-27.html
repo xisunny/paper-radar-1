@@ -1,0 +1,156 @@
+<!doctype html><meta charset='utf-8'><title>Paper Radar 2026-12-27</title><body style='max-width:900px;margin:auto;font-family:sans-serif;line-height:1.6'><h1>📡 Paper Radar 日报 2026-12-27</h1>
+<blockquote>
+<p>来源召回：{'arxiv': 129, 'openalex': 0, '期刊:T-ITS': 0, '期刊:T-IV': 0, '期刊:RA-L': 0, '期刊:T-RO': 0, '期刊:IJRR': 0, '期刊:TVT': 0, '期刊:TCST': 0, '期刊:T-MECH': 0, '期刊:Automatica': 0, '期刊:VSD': 0, '期刊:CEP': 0, '期刊:Transportation Research Part C': 0, '期刊:COMMTR': 0, '期刊:IEEE OJCSYS': 0, '期刊:Journal of Field Robotics': 0, '期刊:IEEE Transactions on Field Robotics': 0, '期刊:Annual Reviews in Control': 0, '期刊:机械工程学报': 0, '期刊:汽车工程': 0, '期刊:中国公路学报': 0, '期刊:兵工学报': 0, '期刊:自动化学报': 0, '期刊:北京理工大学学报': 0, 'journals': 0, 'semantic_scholar': 133, 'RSS:中国公路学报': 0, 'rss': 0, 'deepseek_search': 74, 'citations': 1}　→ 去重后 165　→ 嵌入预筛 40　→ 推送 12　|　嵌入: tfidf　评分: LLM(deepseek-flash)</p>
+</blockquote>
+<p>基础检索范围：2026-12-24 至 2026-12-27。</p>
+<h2>运动规划（5）</h2>
+<h3>1. <a href="https://arxiv.org/abs/2612.40282">Polarity-Aware Interactive Routing for VLA-Based Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-24　|　来源：arxiv, semantic_scholar, deepseek_search</li>
+<li>作者：Xin Li, Changmook Kang</li>
+<li><strong>综合分 6.2</strong>　嵌入相关 0.34　质量 0.00　LLM: 相关9 新颖7 实验7 入门5</li>
+<li>备注: 8 pages, 4 figures, 4 tables；实验关键词: nuscenes, navsim</li>
+<li>📝 TL;DR：针对VLA自动驾驶中潜在世界状态与自车运动仅靠隐式注意力融合、缺乏显式规划交互建模的问题，提出极性与自车条件交互路由模块PAIR，在多个未来时域建模动态-几何交互，并通过稳定、冲突、衰减三个极性分支软路由生成面向规划器的紧凑token。在nuScenes与NAVSIM V2上采用配对bootstrap评估：显式交互建模相对仅暴露潜在世界状态可恢复大部分轨迹与合规性退化；极性路由在可行驶区域合规及启停、风险敏感组带来场景相关增益，但降低运动舒适性；NAVSIM V2上零样本与微调均提高自车进度，却牺牲安全、合规与舒适，未超过通用交互建模总分。路由与遮挡分析</li>
+<li>💡 理由：与plan_vlm_scene_behavior高度匹配：以VLA融合视觉语言与自车状态，输出面向规划器的交互token并评估轨迹、合规与进度，属于场景到驾驶行为/轨迹的映射。证据含nuScenes与NAVSIM V2配对bootstrap及路由、遮挡分析，但存在舒适性与总分折衷。</li>
+<li><a href="https://arxiv.org/pdf/2612.40282">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.40282">arXiv</a></li>
+<li>摘要：Vision-Language-Action (VLA) models provide a unified framework for autonomous driving, yet existing approaches often rely on implicit attention to fuse latent world states with ego-motion information, without explicitly modeling their planning-relevant interactions. We propose Polarity-Aware Interactive Routing (PAIR), an ego-conditioned interaction module that models dynamic-geometry interactions across multiple future horizons and softly routes them through Stable, Conflict, and Fade polarity branches to construct compact planner-facing interaction tokens. We integrate PAIR into a latent-re…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.40282</code> / <code>dislike</code></li>
+</ul>
+<h3>2. <a href="https://arxiv.org/abs/2612.40291">SpecDrive: Selective Distillation from Perception Specialists for End-to-End Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-24　|　来源：arxiv, semantic_scholar, deepseek_search</li>
+<li>作者：Yongjae Cho, Byounggun Park, Kyungmin Kim, Chanyoung Lee, Minwoo Jung, Jinhee Na 等</li>
+<li><strong>综合分 6.0</strong>　嵌入相关 0.55　质量 0.00　LLM: 相关7 新颖8 实验8 入门6</li>
+<li>备注: 18 pages, 7 figures, 12 tables；实验关键词: navsim</li>
+<li>📝 TL;DR：针对独立感知模型学到的表征未针对轨迹规划优化的问题，提出选择性蒸馏框架SpecDrive。探针引导的BEV蒸馏在冻结教师特征上训练与规划相关的探针来评估候选轨迹，从而只迁移决定规划决策的BEV特征与锚点响应；精修器蒸馏用专家精修器评估并修正学生自身的候选轨迹，直接监督候选打分与精修。使用ResNet-34骨干，在NAVSIM-v1/v2的navtest上分别达到93.2 PDMS与92.3 EPDMS，HUGSIM上41.2 HD-Score。</li>
+<li>💡 理由：属于端到端驾驶中由感知场景表征映射到轨迹的规划范式，与视觉语言模型方法不完全相同，但同属场景—行为映射子方向；NAVSIM上量化结果充分，可作为对照或迁移基线。</li>
+<li><a href="https://arxiv.org/pdf/2612.40291">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.40291">arXiv</a></li>
+<li>摘要：Standalone perception models encode object geometry and road structure, yet their representations are not optimized for trajectory planning. Transferring this knowledge to an end-to-end driving system requires identifying planning-relevant information and teaching the planner how to use it. We propose a selective distillation framework that transfers knowledge from pretrained detection and mapping models to a camera-only driving planner through two complementary objectives. Probe-Guided BEV KD trains planning-grounded probes on frozen teacher features to evaluate candidate trajectories, and us…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.40291</code> / <code>dislike</code></li>
+</ul>
+<h3>3. <a href="https://arxiv.org/abs/2612.29249">Closed-Loop Post-Training of Flow-Matching Policies for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-17　|　来源：semantic_scholar</li>
+<li>作者：Yu-Xiao Chen, Maximilian Igl, Péter Karkus, Alexander Naumann, Jef Packer, B. Douillard 等</li>
+<li><strong>综合分 5.6</strong>　嵌入相关 0.21　质量 0.00　LLM: 相关8 新颖7 实验7 入门5</li>
+<li>实验关键词: closed-loop</li>
+<li>📝 TL;DR：端到端驾驶策略多依靠行为克隆训练，闭环部署时误差会累积；为此，作者搭建可扩展、与模型无关的闭环后训练基础设施，并针对流匹配动作头比较 Flow-GRPO 与闭环监督微调。论文还提出修正自蒸馏（Corrected Self-Distillation），含以专家演示为目标的 E-CSD 和以奖励为目标的 R-CSD；其中 R-CSD 用场景几何与真实参与者未来检测并修复失败规划，再把这些规划蒸馏回策略。在 AlpaSim 中，该法使 Alpamayo 2 Edge 的每起事故平均行驶里程提升 2.6 倍，停车标志场景成功率提升 6 倍，仅耗用不到 3% 的行</li>
+<li>💡 理由：研究对象是 VLA 风格的端到端驾驶策略及其在场景几何约束下的闭环后训练，属于场景到规划/行为的映射范畴；重点是训练配方而非场景编码结构，可作为该子方向的下游训练参考。</li>
+<li><a href="https://arxiv.org/pdf/2612.29249">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.29249">arXiv</a> · <a href="https://doi.org/10.48550/arxiv.2612.29249">DOI</a></li>
+<li>摘要：End-to-end driving policies are mostly trained by behavior cloning (BC) with human data. When such a policy drives on its own, small mistakes can take it into states its demonstrations rarely cover, and errors compound. Closed-loop training addresses this mismatch but remains rare for two reasons: scalable infrastructure is lacking, and the training recipe is tricky, especially for flow-matching (FM) action heads widely used by the strongest driving policies. We address both. First, we build a scalable, model-agnostic closed-loop training infrastructure, supporting the high throughput needed f…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.29249</code> / <code>dislike</code></li>
+</ul>
+<h3>4. <a href="https://arxiv.org/abs/2611.14918">DIVAL: Diffeomorphic Vector-Field Alignment for Nonholonomic Motion Planning</a></h3>
+<ul>
+<li>子方向：运动规划 / 基元的扩展与选择 + DMP 算法　|　日期：2026-11-11　|　来源：deepseek_search</li>
+<li>作者：Yike Qiao, Xiaodong He, An Zhuo, Zhiyong Sun, Weimin Bao, Zhongkui Li</li>
+<li><strong>综合分 5.4</strong>　嵌入相关 0.11　质量 0.40　LLM: 相关6 新颖7 实验8 入门5</li>
+<li>刊会: Transactions on Robotics；备注: Accepted for publication in IEEE Transactions on Robotics, 20 pages, 12 figures；实验关键词: hardware experiment</li>
+<li>📝 TL;DR：针对非完整约束地面车辆在向量场跟踪规划中因初始航向与向量场方向不匹配而可能碰撞的问题，提出DIVAL方法：在初始位置邻域对名义向量场做微分同胚局部形变，使重整形后的向量场与车辆初始航向一致，并在形变区域外保持名义场不变。仿真中与向量场跟踪基线对比，实现全部试验的无碰撞收敛并避免控制不连续；硬件地面车辆实验在不同目标与初始条件下验证了存在真实扰动时的无碰撞收敛。</li>
+<li>💡 理由：面向非完整地面车辆运动规划，含T-RO与实车验证，方法扎实；但核心是向量场局部形变而非基元/DMP的学习、扩展与选择，与plan_primitive_dmp仅部分匹配。</li>
+<li><a href="https://arxiv.org/pdf/2611.14918">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2611.14918">arXiv</a></li>
+<li>摘要：Conventional vector-field-based motion planners for nonholonomic robots consist of two steps: first designing a nominal vector field and then controlling the robot to follow it to approach the target. However, a nonholonomic robot cannot follow the vector field instantaneously and may collide with obstacles, due to the inevitable mismatch between the robot's initial heading and the vector field's direction. This paper proposes a diffeomorphic vector-field alignment (DIVAL) method, which aligns the vector field's direction with the robot's initial heading so the robot can follow the vector fiel…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2611.14918</code> / <code>dislike</code></li>
+</ul>
+<h3>5. <a href="https://arxiv.org/abs/2612.29704">SkipDreaming: Renderless Closed-Loop Training for End-to-End Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-17　|　来源：semantic_scholar</li>
+<li>作者：Edoardo Palladin, Parker Ewen, Dmitriy Rivkin, B. Chalaki, Mario Bijelic, Felix Heide</li>
+<li><strong>综合分 4.7</strong>　嵌入相关 0.42　质量 0.00　LLM: 相关5 新颖7 实验7 入门5</li>
+<li>实验关键词: navsim, closed-loop</li>
+<li>📝 TL;DR：论文提出SkipDreaming，面向端到端自动驾驶的免渲染闭环训练：先在开环数据训练感知编码器，再学习从仿真器状态预测感知潜变量的状态条件特征模型，从而跳过像素渲染与重编码。在高吞吐向量化物理仿真器中用RL训练特权状态教师，超过150亿智能体步，再通过闭环DAgger将教师蒸馏到端到端模型的轨迹头。NAVSIM v2上DrivoR/DrivoR-BEV的EPDMS分别从48.3/47.4提升到52.3/50.8，HUGSIM实现最高realized HD-Score 0.426。</li>
+<li>💡 理由：该文是端到端驾驶模型的闭环训练与潜空间仿真，并非VLM场景到行为映射；可作为E2E驾驶训练基础设施参考，与子方向有接口重合但核心不在视觉语言推理。</li>
+<li><a href="https://arxiv.org/pdf/2612.29704">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.29704">arXiv</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：End-to-end (E2E) autonomous driving models map raw sensor observations directly to actions, reducing reliance on hand-designed interfaces between perception, prediction, and planning. Scaling their training in closed-loop (CL) simulation requires synthesizing these observations through video world models or neural rendering and re-encoding sensor information at every step, incurring in substantial computational costs, limiting training scale. We introduce SkipDreaming, a renderless CL simulation approach that skips pixel-level rendering with direct synthesis of the driving model's perceptual l…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.29704</code> / <code>dislike</code></li>
+</ul>
+<h2>运动控制（5）</h2>
+<h3>6. <a href="https://doi.org/10.1016/j.aap.2026.108916">Risk-aware hierarchical predictive safety control for connected vehicles in occluded vulnerable road user scenarios under a vehicle–road–cloud integrated system</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-24　|　来源：deepseek_search</li>
+<li>作者：Keke Wan, Shuyan Li, Wei Zhong, Ao Zhang, Fang Zhang, Yuming Ge 等</li>
+<li><strong>综合分 6.6</strong>　嵌入相关 0.69　质量 0.00　LLM: 相关9 新颖6 实验7 入门4</li>
+<li>实验关键词: closed-loop</li>
+<li>📝 TL;DR：针对遮挡环境下弱势道路使用者冲突，提出车路云一体化下的风险感知分层预测安全控制框架。云端进行时空冲突预测并生成模式相关安全引导，车载风险感知自适应MPC重构冲突包络、融合有界预测不确定性并选择停车或滚动让行。在30种确定性行人与两轮车冲突条件下，该框架避免全部碰撞并完成所有通行，优于三种基线控制器。</li>
+<li>💡 理由：研究对象为网联车辆在遮挡VRU冲突中的分层预测安全控制，核心是风险感知自适应MPC与云端安全引导，直接匹配ctrl_mpc，且提供了可复现的冲突工况与基线对比。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421e7e056d234336155700b8ca891472636a6d29e640e/science/article/pii/S0001457526005257">WebVPN</a> · <a href="https://auth.elsevier.com/ShibAuth/institutionLogin?entityID=https%3A%2F%2Fidp.bit.edu.cn%2Fidp%2Fshibboleth&amp;appReturnURL=https%3A%2F%2Fwww.sciencedirect.com%2Fscience%2Farticle%2Fpii%2FS0001457526005257">CARSI</a> · <a href="https://doi.org/10.1016/j.aap.2026.108916">DOI</a></li>
+<li>摘要：- •Cloud-guided hierarchical predictive safety control addresses occluded VRU conflicts.</li>
+<li>•Cloud-side spatiotemporal conflict prediction enables mode-specific safety guidance.</li>
+<li>•Risk-aware adaptive MPC enables feasible stopping and rolling-yield control.
+This paper proposes a risk-aware hierarchical predictive safety control (RHPSC) framework within a vehicle–road–cloud integrated system. The cloud performs predictive spatiotemporal conflict assessment and generates mode-specific safety guidance, while onboard risk-aware adaptive model predictive control (RAAMPC) temporally aligns cloud info…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1016/j.aap.2026.108916</code> / <code>dislike</code></li>
+</ul>
+<h3>7. <a href="https://doi.org/10.1016/j.trc.2026.106240">Cross-layer risk–uncertainty-aware speed planning and event-triggered cooperative control for CAV platoons in signalized mixed traffic</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：　|　来源：deepseek_search</li>
+<li>作者：Haocong Wang, Yueyang Wang, Wenbo Wei, Jing Yang, Xiaomin Wang, Lei Jiang</li>
+<li><strong>综合分 6.1</strong>　嵌入相关 0.57　质量 0.40　LLM: 相关7 新颖6 实验6 入门5</li>
+<li>刊会: Transportation Research Part C</li>
+<li>📝 TL;DR：研究信号交叉口混合交通中CAV车队的纵向协同，针对人类驾驶车辆切入与急减速带来的不确定扰动。提出跨层风险—不确定性感知的分层框架：由短期相对运动预测导出场景级风险与不确定性指标，并在决策层与控制层间传播；决策层用DRL优化可解释的领航车参考速度参数，并将指标嵌入策略状态与奖励；控制层用指标加权事件触发机制，自适应调整控制更新频率。基于公开真实HDV轨迹的仿真验证，在领航车侧扰动下提升了安全性与平滑性并减少冗余更新。</li>
+<li>💡 理由：内容涉及车辆队列的速度规划与事件触发控制；用场景风险指标调节控制更新频率，与场景驱动控制器参量优化的思路接近，但仅针对纵向车队而非单车轨迹跟踪，且缺少与其他参数化方法的量化对比。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421f4f848d228226f/10.1016/j.trc.2026.106240">WebVPN</a> · <a href="https://doi.org/10.1016/j.trc.2026.106240">DOI</a></li>
+<li>摘要：- •A cross-layer risk-uncertainty-aware framework is proposed for coordinated speedplanning and event-triggered control of CAV platoons in signalized mixed traffic.</li>
+<li>•Scenario-level risk and uncertainty indicators are derived fromHDVcut-inandabrupt-braking behaviors to jointly guide planning decisions and control updates.</li>
+<li>•HDV interaction risk and behavioral uncertainty are embedded in policy states andrewards to guide risk-aware reference-speed selection under traffic signal constraints.
+ the longitudinal operation of fixed-order platoons composed entirely of connected and automated vehicl…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1016/j.trc.2026.106240</code> / <code>dislike</code></li>
+</ul>
+<h3>8. <a href="https://arxiv.org/abs/2611.37078">Safety-Aware Bayesian Inference of Personalized Lane Keeping Controllers with Hardware-in-the-Loop Validation</a></h3>
+<ul>
+<li>子方向：运动控制 / 场景相似度驱动的控制参量优化　|　日期：2026-11-27　|　来源：deepseek_search</li>
+<li>作者：Beomchang Kim, Suyong Park, Kyoungseok Han</li>
+<li><strong>综合分 5.3</strong>　嵌入相关 0.01　质量 0.12　LLM: 相关8 新颖6 实验7 入门6</li>
+<li>刊会: Control Engineering Practice；备注: 15 pages, 10 figures, 4 tables. Submitted to Control Engineering Practice. v2: Minor revisions and additional references；实验关键词: closed-loop</li>
+<li>📝 TL;DR：针对车道保持辅助系统未考虑驾驶员个体差异的问题，提出用安全感知贝叶斯推断从驾驶员示范中辨识个性化纯追踪控制器参数：偏好横向偏移随道路曲率变化，速度相关前视距离用潜在高斯过程建模，似然比较示范轨迹与控制器闭环rollout并加入软安全惩罚，经MCMC采样后取后验期望部署。合成恢复与两名驾驶员模拟器示范表明可恢复已知控制器并得到驾驶员特异的偏好路径与前视函数，安全惩罚提高最小车道裕度且轨迹拟合变化小；硬件在环带实体方向盘试验中，各驾驶员下控制器与离线rollout接近、车道裕度高于告警阈值且优于基线控制器。</li>
+<li>💡 理由：面向车辆控制器参数的数据驱动个性化辨识与自适应整定，含贝叶斯推断与HIL验证，与控制器参量优化匹配；但由驾驶员示范驱动而非场景相似度或场景分类驱动。</li>
+<li><a href="https://arxiv.org/pdf/2611.37078">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2611.37078">arXiv</a></li>
+<li>摘要：Conventional lane keeping assistance systems generally do not account for individual differences in lane keeping behavior. We propose a personalized pure pursuit controller whose parameters are inferred from each driver's demonstrations by safety-aware Bayesian inference. The preferred lateral offset varies with road curvature, and the speed-dependent look-ahead distance, which is not directly observed, is modeled using a latent Gaussian process. The likelihood compares demonstrated trajectories with closed-loop rollouts of the controller, and a soft safety penalty is added to the inference ta…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2611.37078</code> / <code>dislike</code></li>
+</ul>
+<h3>9. <a href="https://arxiv.org/abs/2612.23337">Observation-Driven Overtaking in Autonomous Racing Using Engagement Zones</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-14　|　来源：semantic_scholar</li>
+<li>作者：Malik Ali, Aung Myat Khaung, Nicholas M. Stiffler, K. B. Kidambi</li>
+<li><strong>综合分 4.6</strong>　嵌入相关 0.27　质量 0.00　LLM: 相关6 新颖6 实验6 入门4</li>
+<li>📝 TL;DR：提出观测驱动的自动驾驶赛车超车框架：先用一圈中收集的目标观测、跟踪置信度、自车运动和赛道几何确定收敛区域，再由Frenet坐标系规划器在超车区约束下评估候选路径。所选路径用纯追踪和三种以增强物理模型为内部模型的NMPC进行跟踪。22次双车仿真中所有配置均完成超车参考，15次最终领先目标；目标速度倍率为1.00时无控制器能超车，而1.10-1.20倍率下四种控制器均成功。结果表明仅路径可行性不足以确保超车成功。</li>
+<li>💡 理由：匹配ctrl_mpc：在赛车超车场景中比较纯追踪与三种NMPC跟踪同一Frenet候选路径，并给出22次仿真量化结果；但对象为赛车且路径规划仅作前置，非量产道路车辆，相关性中等。</li>
+<li><a href="https://arxiv.org/pdf/2612.23337">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.23337">arXiv</a> · <a href="https://doi.org/10.48550/arxiv.2612.23337">DOI</a></li>
+<li>摘要：We present an observation-driven overtaking framework that uses target observations collected during one lap to plan an overtaking maneuver for a subsequent lap. % Tracking confidence, ego motion, and track geometry identify a Region of Convergence (RoC), within which a Frenet-frame planner evaluates candidate paths subject to engagement zone constraints. % The selected path is evaluated using pure pursuit and three nonlinear model predictive control (NMPC) formulations with Enhanced Physics Model (EPM) as the optimizer internal model. % Across twenty two-vehicle simulation runs, all configura…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.23337</code> / <code>dislike</code></li>
+</ul>
+<h3>10. <a href="https://ieeexplore.ieee.org/document/11868177">Data-Driven Fault-Tolerant - Cooperative Output Regulation for Unknown Heterogeneous Autonomous Vehicles | IEEE Journals &amp; Magazine</a></h3>
+<ul>
+<li>子方向：运动控制 / 轨迹特征聚类与动力学参量学习　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 4.3</strong>　嵌入相关 0.20　质量 0.00　LLM: 相关5 新颖6 实验7 入门2</li>
+<li>📝 TL;DR：该文研究未知动力学且存在执行器故障的异构自动驾驶车辆编队协同输出调节问题。作者构造基于广义代数Riccati方程的自适应控制器以保证渐近领航跟踪，并设计数据驱动学习方案，在无初始镇定策略条件下由输入、状态和扰动数据估计反馈增益，再通过Sylvester映射迭代求调节器矩阵。文中给出有限数据误差界，量化分布式观测器残差对学习参数的影响。四辆异构车辆仿真显示严重故障后仍能准确跟踪且H∞指标达标。</li>
+<li>💡 理由：研究自动驾驶车辆编队容错协同输出调节，涉及数据驱动增益学习与未知动力学，但与轨迹聚类、底盘动力学参数辨识仅部分相关，且不涉及场景相似度或MPC部署。</li>
+<li>摘要：Data-Driven Fault-Tolerant H_\infty Cooperative Output Regulation for Unknown Heterogeneous Autonomous Vehicles</li>
+</ul>
+<p>This correspondence develops a data-driven fault-tolerant H_\infty cooperative output regulation for heterogeneous autonomous vehicles with unknown dynamics and actuator faults. A generalized algebraic Riccati equation-based adaptive controller is first constructed to guarantee asymptotic leader tracking and a residual-inclusive disturbance-energy estimate under multiplicative and additive actuator faults. A combined learning scheme is then developed to estimate the feedback gains f…
+- 反馈：<code>python -m paper_radar feedback like title:data driven fault tolerant cooperative output regulation for unknown heterogeneous autonomous vehicles ieee journals mag</code> / <code>dislike</code></p>
+<h2>场景生成（2）</h2>
+<h3>11. <a href="https://arxiv.org/abs/2612.35513">Driving-LRM: 4D Large Reconstruction Model for Driving Scenes</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-21　|　来源：semantic_scholar</li>
+<li>作者：Jun-Ge Zhang, Yan-Qi Jia, Run-Ze Liao, Xiang-Bo Gao, Zheng-Zhong Tu, Jia-Chen Li</li>
+<li><strong>综合分 5.1</strong>　嵌入相关 0.96　质量 0.00　LLM: 相关5 新颖6 实验5 入门4</li>
+<li>📝 TL;DR：针对驾驶仿真中高保真、时空一致的场景重建难题，提出Driving-LRM 4D大重建模型。其时空BEV解码器将多视角token提升为逐时刻体素，并通过多尺度时间与帧级空间交叉注意力细化查询。模型以馈送式重建把真实驾驶视频转为时序连贯的三维表示，为高保真驾驶仿真和自动驾驶开发提供基础。摘要未给出定量实验或具体对比结果。</li>
+<li>💡 理由：工作属于驾驶场景的生成式重建与仿真表示，可作为场景生成的支撑，但并非多智能体交通场景生成或扩散模型，且缺少定量验证信息。</li>
+<li><a href="https://arxiv.org/pdf/2612.35513">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.35513">arXiv</a></li>
+<li>摘要：High-fidelity driving simulation is essential for advancing autonomous driving systems in perception, planning, and policy learning. As simulation becomes a scalable alternative to real-world data collection, photorealistic and spatio-temporally consistent rendering is critical for bridging the sim-to-real gap. However, achieving such realism is challenging due to complex motion dynamics, diverse scene appearances, and sparse sensor observations in real-world driving data. To address these, we propose Driving-LRM, a 4D large reconstruction model for driving scenes built around a Spatio-Tempora…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.35513</code> / <code>dislike</code></li>
+</ul>
+<h3>12. <a href="https://arxiv.org/abs/2612.20403">MemoFlow: Memory-Anchored Flow Matching for Coupled Trajectory Imputation and Forecasting</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-13　|　来源：deepseek_search</li>
+<li>作者：Jiayang Wu, Yonghao Wu, Jiahao Zhang, Haitao Yuan, Wensheng Gan, Philip S. Yu</li>
+<li><strong>综合分 4.0</strong>　嵌入相关 0.02　质量 0.00　LLM: 相关5 新颖6 实验7 入门4</li>
+<li>备注: 13 pages, 5 figures；实验关键词: argoverse</li>
+<li>📝 TL;DR：针对轨迹预测中历史观测缺失导致补全与预测不确定性耦合的问题，MemoFlow提出记忆锚定的条件流匹配框架：轨迹记忆检索按掩码感知运动学键与终点覆盖检索多模态运动模式，条件流适配做模式内残差精化与观测保持的流传输。在Argoverse 2与五个ETH/UCY场景上，多种缺失模式、比例与智能体类型下一致优于一般基线、缺失历史基线与生成式基线；Argoverse 2 50%混合缺失下较MoFlow未来minADE降30.1%、minFDE降28.4%、历史重建误差降32.1%，单查询1.13 ms。</li>
+<li>💡 理由：生成式轨迹补全与预测属于交通智能体轨迹生成，与scen_diffusion部分相关；但侧重观测缺失下的预测精度而非测试场景生成、场景初始化或车辆动力学约束。</li>
+<li><a href="https://arxiv.org/pdf/2612.20403">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.20403">arXiv</a></li>
+<li>摘要：Real-world trajectory forecasting rarely receives pristine observations: occlusions, detector dropouts, tracking switches, and packet loss interrupt historical motion sequences, hiding changes in velocity, heading, and intention. Crucially, missing-history and future-motion uncertainties are structurally coupled: distinct plausible past completions imply different kinematic states and future distributions. Existing paradigms break this coupling. Two-stage impute-then-forecast pipelines and mask-conditioned predictors collapse historical ambiguity into a single recovered trajectory or latent co…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.20403</code> / <code>dislike</code></li>
+</ul></body>
