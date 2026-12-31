@@ -1,0 +1,151 @@
+<!doctype html><meta charset='utf-8'><title>Paper Radar 2026-12-31</title><body style='max-width:900px;margin:auto;font-family:sans-serif;line-height:1.6'><h1>📡 Paper Radar 日报 2026-12-31</h1>
+<blockquote>
+<p>来源召回：{'arxiv': 494, 'openalex': 400, '期刊:T-ITS': 0, '期刊:T-IV': 3, '期刊:RA-L': 6, '期刊:T-RO': 0, '期刊:IJRR': 2, '期刊:TVT': 0, '期刊:TCST': 0, '期刊:T-MECH': 0, '期刊:Automatica': 28, '期刊:VSD': 2, '期刊:CEP': 16, '期刊:Transportation Research Part C': 17, '期刊:COMMTR': 1, '期刊:IEEE OJCSYS': 0, '期刊:Journal of Field Robotics': 5, '期刊:IEEE Transactions on Field Robotics': 0, '期刊:Annual Reviews in Control': 0, '期刊:机械工程学报': 0, '期刊:汽车工程': 0, '期刊:中国公路学报': 0, '期刊:兵工学报': 0, '期刊:自动化学报': 0, '期刊:北京理工大学学报': 0, 'journals': 80, 'semantic_scholar': 112, 'RSS:中国公路学报': 0, 'rss': 0, 'deepseek_search': 98, 'citations': 1}　→ 去重后 711　→ 嵌入预筛 40　→ 推送 12　|　嵌入: tfidf　评分: LLM(deepseek-flash)</p>
+</blockquote>
+<p>基础检索范围：2026-12-28 至 2026-12-31。</p>
+<h2>运动规划（4）</h2>
+<h3>1. <a href="https://arxiv.org/abs/2612.48061">LaGym: Optimizing Autonomous Driving through Closed-Loop Interaction with Latent World Models</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-30　|　来源：arxiv, deepseek_search</li>
+<li>作者：Chengen Xie, Haochen Tian, Yihong Xu, Alexandre Boulch, Zhenjie Yang, Hongyang Li 等</li>
+<li><strong>综合分 5.8</strong>　嵌入相关 0.51　质量 0.00　LLM: 相关7 新颖8 实验7 入门5</li>
+<li>实验关键词: nuplan, navsim, closed-loop, github.com, code is available</li>
+<li>📝 TL;DR：针对真实驾驶数据中潜在世界模型仅用于规划、缺乏闭环策略学习的问题，提出LaGym潜在世界模型框架，从传感器观测与自车状态出发在想象状态中重复规划，并通过轨迹采样构造LaGym-Data提供动作条件序列和离线奖励。无需图像合成即可进行高效基于模型的强化学习和测试时优化。在HUGSIM、AlpaSim nuPlan、NavSafe-∞和NAVSIM v1上取得HD-Score 42.1、场景分数91.04、驾驶分数68.98和PDMS 90.9。</li>
+<li>💡 理由：属于自动驾驶端到端策略规划与闭环学习，但未使用VLM/LLM，归入该子方向仅因场景到行为/轨迹的端到端映射；潜在世界模型、奖励监督和测试时优化值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2612.48061">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.48061">arXiv</a> · <a href="https://github.com/ChengenXie/LaGym">代码</a></li>
+<li>摘要：Latent world models offer an efficient way to anticipate the consequences of driving actions. However, existing methods on real-world driving data use these predictions for planning, without closed-loop interaction for policy learning. To close this gap, we introduce LaGym, the first latent world model framework that supports end-to-end policy learning and closed-loop interaction in real-world driving scenes. Starting from sensor observations and ego state, an end-to-end policy repeatedly plans from imagined states. To train the framework, we construct LaGym-Data through targeted trajectory sa…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.48061</code> / <code>dislike</code></li>
+</ul>
+<h3>2. <a href="https://doi.org/10.1016/j.eng.2026.12.018">Bridging the Physical–Semantic Divide: Toward a Safety-Certified Foundation Model Architecture for Complex Transportation Systems - The primary data sources are as follows:</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：2026-12-01　|　来源：deepseek_search</li>
+<li>作者：Zhen Zhou, Jinbiao Huo, Yunyang Shi, Shaoweihua Liu, Pan Liu, Jianfei Cai 等</li>
+<li><strong>综合分 5.8</strong>　嵌入相关 0.43　质量 0.00　LLM: 相关8 新颖7 实验6 入门4</li>
+<li>📝 TL;DR：针对复杂交通系统中物理可行性与语义决策割裂的问题，提出TRIP框架：结合具备短期/长期/工作记忆的LLM智能体、树状思维推理，以及基于简化物理规则（加速度是否在±3 m·s⁻²内、是否超过限速120%等）的可行性预测器对推理分支剪枝，并用物理引导的RLPF偏好优化与物理校正器对齐。实验在源自真实工业案例的驾驶决策场景上进行，动作为加速、保持、舒适制动、急刹、停车等离散原语：基线一致性为30.0%，加入SFT升至42.3%，再加弱物理校正器为45.1%，完整TRIP-RLPF达到最高，并报告一致性相对提升30.2。作者明确两个实验使用不同任务与数据集，属组</li>
+<li>💡 理由：契合plan_llm_primitive：LLM作为驾驶决策推理器，含记忆模块、思维树搜索、物理可行性剪枝与偏好优化，其物理校验器设计值得精读；但未体现行为基元库的增量式扩展机制，且自述仅为组件级评估。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421e7e056d234336155700b8ca891472636a6d29e640e/science/article/pii/S2095809926008209">WebVPN</a> · <a href="https://auth.elsevier.com/ShibAuth/institutionLogin?entityID=https%3A%2F%2Fidp.bit.edu.cn%2Fidp%2Fshibboleth&amp;appReturnURL=https%3A%2F%2Fwww.sciencedirect.com%2Fscience%2Farticle%2Fpii%2FS2095809926008209">CARSI</a> · <a href="https://doi.org/10.1016/j.eng.2026.12.018">DOI</a></li>
+<li>摘要：Although post-training alignment using Reinforcement Learning from Human Feedback (RLHF) or Reinforcement Learning with Verifiable Rewards (RLVR) [51] provides a generic framework for preference optimization,
+This predictor quickly evaluates the current partial path based on a set of simplified physical rules (e.g., “is the acceleration within ±3 m·s−2?”, “does the speed exceed 120% of the road speed limit?”) and heuristic rules (e.g., “ambulance priority should not introduce additional conflicts”). If the predictor outputs a probability of infeasibility above a certain threshold, the branch i…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1016/j.eng.2026.12.018</code> / <code>dislike</code></li>
+</ul>
+<h3>3. <a href="https://arxiv.org/abs/2612.48132">ESD: Beyond Data and Model Scaling for Embodied Self-Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-30　|　来源：arxiv, deepseek_search</li>
+<li>作者：Zixiang Ren, Dongxin Fu, Zhengzhi Yu, Xiaolei Chen, Haifeng Shi, Xucheng Guo 等</li>
+<li><strong>综合分 5.4</strong>　嵌入相关 0.47　质量 0.00　LLM: 相关7 新颖6 实验7 入门4</li>
+<li>备注: 19 pages, 7 figures, 5 tables. Project page: https://coowai.github.io/ESD/ ; GitHub: https://github.com/COOWAI/ESD；实验关键词: github.com, project page</li>
+<li>📝 TL;DR：针对端到端自动驾驶仅由单一执行轨迹监督、监督效率低的问题，提出ESD：紧凑的BEV到轨迹规划器，采用64-token场景瓶颈、全局+导航查询瓶颈、仅在训练时使用的残差世界模型预测短时动态前景，以及后训练梯度协调器DriveOptimizer平衡运动学、安全与舒适目标。在7.31M规划帧训练、7,510帧片段级不相交基准上，ADE5/FDE5降低21.85%/23.47%，无碰撞率提升5.62个百分点至96.74%，仅10.21M参数、单卡A100上18.23ms。</li>
+<li>💡 理由：属端到端BEV到轨迹的驾驶规划，与场景到行为/轨迹映射子方向匹配，但未使用VLM多模态大模型，其结构化监督与梯度协调设计值得借鉴。</li>
+<li><a href="https://arxiv.org/pdf/2612.48132">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.48132">arXiv</a> · <a href="https://github.com/COOWAI/ESD">代码</a></li>
+<li>摘要：Scaling end-to-end (E2E) autonomous driving typically relies on expanding dataset volume or online model capacity. Under standard trajectory imitation, however, each logged scene is supervised primarily by a single executed ego trajectory, leaving spatial context, short-horizon traffic dynamics, and multi-objective behavioral constraints under-exploited. We formulate supervision efficiency--maximizing decision-relevant learning signals extracted per recorded frame under a fixed dataset, perception interface, and onboard budget--and instantiate it in ESD (Embodied Self-Driving), a compact BEV-t…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.48132</code> / <code>dislike</code></li>
+</ul>
+<h3>4. <a href="https://arxiv.org/abs/2612.43213">ReSightDrive:Learning from Privileged Futures and Sample Disagreement in World-Action Models</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：2026-12-24　|　来源：deepseek_search</li>
+<li>作者：Yuhao Su, Boyang Jia, Wanjun Du, Jiawei Pan, Yang Li, Shunli Zhang</li>
+<li><strong>综合分 5.4</strong>　嵌入相关 0.45　质量 0.03　LLM: 相关6 新颖8 实验7 入门4</li>
+<li>实验关键词: navsim；作者最高 h-index: 7</li>
+<li>📝 TL;DR：针对视频生成式世界-动作模型中想象未来不准确会误导轨迹生成、同场景重复采样质量波动大的问题，论文提出 ReSightDrive 端到端驾驶系统，联合预测未来场景与自车轨迹，并设计想象交换蒸馏和基于场景内分歧的学习两种后训练方法。方法将记录未来观测条件下的教师规划行为蒸馏到学生自身生成过程，并利用奖励对比指导策略更新。在 NAVSIM 上取得 92.7 PDMS（navtest）和 43.5 EPDMS（navhard），加入 SimScale 数据后提升至 93.3 和 51.9，并在 PhysicalAI-AV、WOD-E2E 上表现良好。</li>
+<li>💡 理由：与 plan_vlm_scene_behavior 部分相关：属端到端场景到轨迹的驾驶规划，但核心是视频世界-动作模型而非 VLM/LLM；NAVSIM 等量化结果强，方法新颖，可精读其场景-轨迹映射与后训练设计。</li>
+<li><a href="https://arxiv.org/pdf/2612.43213">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.43213">arXiv</a></li>
+<li>摘要：Video-generation-based world-action models (WAMs) extend pretrained video generators to autonomous driving by jointly predicting future scenes and ego trajectories. However, inaccurate imagined futures can mislead trajectory generation, while repeated rajectory samples for the same scene vary substantially in driving quality. We propose ReSightDrive, an end-to-end driving system integrating an efficient world-action model with two new post-training methods: imagination-swap distillation (ISD) and learning from disagreement (LfD). ISD is designed to transfer planning guidance from a teacher con…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.43213</code> / <code>dislike</code></li>
+</ul>
+<h2>运动控制（4）</h2>
+<h3>5. <a href="https://doi.org/10.1371/journal.pone.0364532">Event-triggered adaptive-horizon SHADE-MPC for outdoor unmanned vehicle trajectory tracking</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-28　|　来源：openalex, semantic_scholar</li>
+<li>作者：Chengjun Ding, Yibo Feng, Zhikai Jing, Tan Zhang, Zijian Li, Tengfei Ma 等</li>
+<li><strong>综合分 6.4</strong>　嵌入相关 0.52　质量 0.04　LLM: 相关9 新颖6 实验7 入门5</li>
+<li>作者最高 h-index: 11</li>
+<li>📝 TL;DR：针对户外无人车在变速度、变曲率工况下的轨迹跟踪，提出事件触发自适应时域MPC。基于车辆动力学模型建立跟踪控制器，以运行状态变化触发SHADE差分进化在后台联合优化预测与控制时域，采用拉丁超立方采样初始化和动态精英比例，前台继续使用当前时域控制，仅在性能更优时切换。在ROS/Gazebo与实车平台对比固定时域、模糊自适应时域和当前误差触发SHADE-MPC，结果显示可降低横向与航向误差并保持实时性。</li>
+<li>💡 理由：直接匹配ctrl_mpc，围绕车辆动力学MPC轨迹跟踪、时域参数自适应与实车部署，并给出实时性和多基线对比；事件触发与SHADE联合优化结构值得精读。</li>
+<li><a href="https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0364532&amp;type=printable">PDF</a> · <a href="https://doi.org/10.1371/journal.pone.0364532">DOI</a></li>
+<li>摘要：To improve the trajectory-tracking performance of outdoor unmanned vehicles under varying speeds and path curvatures, an event-triggered adaptive-horizon model predictive control (MPC) method is proposed. First, a trajectory-tracking MPC controller is developed based on a vehicle dynamics model, in which the prediction and control horizons are introduced to characterize the future vehicle motion and control process. Second, to address the limited adaptability of fixed-horizon parameters to varying operating conditions, an event-triggering mechanism is designed to determine whether parameter op…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1371/journal.pone.0364532</code> / <code>dislike</code></li>
+</ul>
+<h3>6. <a href="https://arxiv.org/abs/2612.48419">An Eco-Driving Approach for Connected and Automated Vehicles at Signalized Intersections Under Queue Uncertainty</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-30　|　来源：arxiv</li>
+<li>作者：Jie Han, Hanghang Cui, Arash Khalatbarisoltani, Hai L. Vu, Jun Yang</li>
+<li><strong>综合分 6.1</strong>　嵌入相关 0.43　质量 0.00　LLM: 相关8 新颖7 实验8 入门6</li>
+<li>📝 TL;DR：针对信号交叉口残余排队导致放电延迟不确定的问题，论文提出Eco-SQD生态驾驶方法：用数据驱动随机排队放电模型刻画异质启动延迟与随机加速行为，并通过滚动概率预测更新剩余放电时间分布；再以指定风险水平的通行约束嵌入变时域MPC，在混合交通中平衡能耗、舒适性与通行进度。基于自然排队轨迹评估，绿灯启亮时放电时间MAE较两个标定确定性基线降低28.4%和8.2%，加入启动分布更新后再降15.6%；100组随机出发试验中能耗较IDM平均降低17.96%，平均行程时间仅增3.4秒，平均停车次数由5.04降至0.66。</li>
+<li>💡 理由：该文核心是面向网联自动驾驶车辆的变时域风险感知MPC，用于信号交叉口生态驾驶速度规划，与运动控制/MPC子方向高度匹配；其随机排队放电预测与风险约束是值得精读的增量，但对象限定为信号交叉口而非通用路径跟踪控制。</li>
+<li><a href="https://arxiv.org/pdf/2612.48419">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.48419">arXiv</a></li>
+<li>摘要：Residual vehicle queues at signalized intersections introduce uncertain discharge delays, limiting the effectiveness of eco-driving strategies relying solely on signal phase and timing (SPaT) information. To address this challenge, this paper proposes an eco-driving approach, termed Eco-SQD, which incorporates stochastic queue discharge predictions into a risk-aware model predictive control (MPC) framework for connected and automated vehicles (CAVs) operating in mixed traffic with human-driven vehicles (HVs). Specifically, a data-driven stochastic queue discharge (SQD) model is developed to ca…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.48419</code> / <code>dislike</code></li>
+</ul>
+<h3>7. <a href="https://arxiv.org/abs/2606.08880">Direct Data-driven Predictive Control: A Computationally Efficient Alternative to DeePC for Eco-driving in Mixed Traffic Flows</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-06-07　|　来源：deepseek_search</li>
+<li>作者：Dongjun Li, Haoxuan Dong, Liangcai Xu, Ziyou Song</li>
+<li><strong>综合分 6.0</strong>　嵌入相关 0.45　质量 0.03　LLM: 相关8 新颖7 实验7 入门5</li>
+<li>备注: 6 pages；作者最高 h-index: 9</li>
+<li>📝 TL;DR：针对混合交通中网联自动驾驶车辆生态驾驶的实时控制难题，论文提出直接数据驱动预测控制 D3PC，通过重构数据驱动预测机制降低计算复杂度，使计算时间几乎不随历史数据规模增长。方法将 D3PC 嵌入生态驾驶控制器，在随机混合交通仿真中求解能量优化问题。结果表明 D3PC 比现有 DeePC 方法快数个数量级，并将车队总能耗较规则巡航降低最多 10.71%，较原始 DeePC 降低 3.80%。</li>
+<li>💡 理由：直接对应 ctrl_mpc：面向网联自动驾驶车辆的预测控制与实时部署，数据驱动预测控制替代 DeePC 以降低计算负担；仿真量化了实时性与能耗收益，但仅在仿真混合交通中验证。</li>
+<li><a href="https://arxiv.org/pdf/2606.08880">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2606.08880">arXiv</a></li>
+<li>摘要：Improving energy efficiency in the transportation sector is critical for achieving sustainable mobility, with eco-driving emerging as a key strategy. However, implementing effective eco-driving for connected and automated vehicles (CAVs) in mixed traffic presents a significant control challenge due to the heterogeneous, uncertain behavior of human-driven vehicles (HDVs). Data-enabled Predictive Control (DeePC) offers a promising model-free approach but is often hindered by a high computational burden, limiting its real-time feasibility. This paper introduces a novel Direct Data-driven Predicti…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2606.08880</code> / <code>dislike</code></li>
+</ul>
+<h3>8. <a href="https://doi.org/10.1109/mcte72519.2026.11834751">Deep Reinforcement Learning-Assisted Uncertainty-Gated Adaptive Model Predictive Control for Vehicle Trajectory Tracking under Complex Dynamic Conditions</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-10-01　|　来源：deepseek_search</li>
+<li>作者：Baolu Li</li>
+<li><strong>综合分 5.7</strong>　嵌入相关 0.45　质量 0.03　LLM: 相关8 新颖6 实验6 入门4</li>
+<li>作者最高 h-index: 8</li>
+<li>📝 TL;DR：针对突变附着、模型失配、执行器延迟与侧向扰动下固定参数MPC可靠性下降的问题，提出不确定性门控自适应MPC（UGA-MPC）：SAC仅调节有界MPC元参数，在线UKF估计稳定性与附着相关状态，并以模型失配分数与估计不确定性门控学习策略权限。以real rounD轨迹为参考、仿真施加扰动，五个随机种子下侧向RMSE由TD3-MPC的0.164m降至0.139m，约束违反率由4.3%降至2.3%，外部域测试0.146m、平均控制延迟8.49ms。</li>
+<li>💡 理由：属车辆轨迹跟踪的MPC与控制器参数自适应，贴合ctrl_mpc；但参数切换由不确定性门控而非场景相似度驱动，与ctrl_scene_similarity_param仅弱相关。</li>
+<li><a href="https://webvpn.bit.edu.cn/https/77726476706e69737468656265737421f9f244993f20645f6c0dc7a59d50267b1ab4a9/document/11834751">WebVPN</a> · <a href="https://ieeexplore.ieee.org/servlet/wayf.jsp?entityId=https%3A%2F%2Fidp.bit.edu.cn%2Fidp%2Fshibboleth&amp;url=https%3A%2F%2Fieeexplore.ieee.org%2Fdocument%2F11834751">CARSI</a> · <a href="https://doi.org/10.1109/mcte72519.2026.11834751">DOI</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：Trajectory tracking under abrupt friction changes, model mismatch, actuator delay, and lateral disturbances remains challenging for fixed-parameter model predictive control (MPC), while unrestricted learning-based adaptation may become unreliable precisely when the vehicle model is least trustworthy. This paper presents Uncertainty-Gated Adaptive Model Predictive Control (UGA-MPC), in which Soft Actor-Critic (SAC) adjusts only bounded MPC meta-parameters rather than vehicle actuators. An online UKF estimates stability- and friction-related states, and a model-mismatch score is integrated with …</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.1109/mcte72519.2026.11834751</code> / <code>dislike</code></li>
+</ul>
+<h2>场景生成（4）</h2>
+<h3>9. <a href="https://doi.org/10.3390/electronics0004802319">Intention-Guided Conditional Diffusion with Spatiotemporal Interaction Modeling for Multimodal Vehicle Trajectory Prediction</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-28　|　来源：openalex</li>
+<li>作者：Kaiqi Zhong, Hongwei Ren, Huajun Shi, Weiyang Tian, Cong Du, Yuan Tian</li>
+<li><strong>综合分 6.3</strong>　嵌入相关 0.78　质量 0.00　LLM: 相关8 新颖6 实验7 入门5</li>
+<li>📝 TL;DR：面向智能驾驶轨迹预测，提出融合动态社会注意力与驾驶意图条件扩散的多模态车辆轨迹预测框架。模型先捕获目标车与周边车辆的时变交互并推断驾驶意图概率，再将交互与意图表示输入Transformer条件扩散解码器生成多候选未来轨迹。在NGSIM上2/3/4秒预测的minADE为0.31/0.45/0.68米，minFDE为0.53/1.02/1.55米，优于代表性方法，消融验证动态社会注意力、意图条件和扩散解码有效。</li>
+<li>💡 理由：属于车辆轨迹生成与交通仿真相关的扩散模型应用，输入为多车交互与意图表示，输出多模态未来车辆轨迹，契合scen_diffusion；但偏预测而非完整场景初始化与闭环 rollout。</li>
+<li><a href="https://www.mdpi.com/2079-9292/16/1/153/pdf">PDF</a> · <a href="https://doi.org/10.3390/electronics0004802319">DOI</a></li>
+<li>摘要：Vehicle trajectory prediction is essential for intelligent driving decision-making and motion planning. However, time-varying inter-vehicle interactions and multimodal driving behaviors make accurate and behavior-consistent prediction challenging. To address these issues, this study proposes a multimodal vehicle trajectory prediction framework integrating dynamic social attention and intention-conditioned diffusion. The model first captures evolving interactions between the target vehicle and surrounding vehicles and infers driving-intention probabilities. The learned interaction and intention…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.3390/electronics0004802319</code> / <code>dislike</code></li>
+</ul>
+<h3>10. <a href="https://arxiv.org/abs/2612.48247">CodeDrive: An Agentic Code World Model for Autonomous Driving</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-30　|　来源：arxiv</li>
+<li>作者：Zengmao Wang, Wei Gao, Shuhan Sheng, Kaicheng Zhang, Run Wang, Qian Zhang 等</li>
+<li><strong>综合分 6.2</strong>　嵌入相关 0.50　质量 0.00　LLM: 相关8 新颖8 实验7 入门5</li>
+<li>备注: Our project page is available at https://wzm206.github.io/CodeDrive；实验关键词: nuscenes, project page</li>
+<li>📝 TL;DR：面向自动驾驶场景的可编辑世界建模，提出CodeDrive将3D世界表示与像素渲染解耦：可执行场景代码描述物体位置、形状与运动，生成模型合成外观，多模态大模型从真实驾驶日志提取语义观测并用跨视角投影误差迭代优化3D布局。通过编辑场景代码构造不同布局、轨迹与视角的反事实状态，引导生成一致驾驶视频；在nuScenes两数据集上重建更准确、token更少，6秒和10秒评估FVD-16最低。</li>
+<li>💡 理由：与基于生成模型的动态驾驶场景生成和反事实编辑高度相关，MLLM用于从驾驶日志提取语义并迭代修正3D布局，属于场景生成与渲染接口；但核心是可编辑世界模型和视频合成，并非多智能体轨迹仿真。</li>
+<li><a href="https://arxiv.org/pdf/2612.48247">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.48247">arXiv</a></li>
+<li>摘要：Autonomous driving simulation requires changing the camera viewpoint or scene layout within a recorded driving scenario and generating realistic videos consistent with those interventions. Existing generative world models often lack a directly editable 3D world state, making it difficult to preserve spatial relationships as the viewpoint changes. Conventional 3D simulators support precise editing, but building realistic road scenes is costly. We introduce CodeDrive, an editable driving world model that decouples 3D world representation from pixel rendering. Executable scene code describes the …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.48247</code> / <code>dislike</code></li>
+</ul>
+<h3>11. <a href="https://arxiv.org/abs/2612.47764">Fine-grained Safety-Critical Event Generation via a Vision-as-Inverse Graphics pipeline with Verifiable Feedback</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆约束下的对抗场景生成　|　日期：2026-12-30　|　来源：arxiv</li>
+<li>作者：Raahim Arbaz, Walid Khalid, Muhammad Ibrahim Khalid, Daneyal Rafique, Irtaza Khalid</li>
+<li><strong>综合分 5.7</strong>　嵌入相关 0.60　质量 0.00　LLM: 相关7 新颖7 实验6 入门4</li>
+<li>备注: preprint under review</li>
+<li>📝 TL;DR：针对自动驾驶等物理AI部署中长尾安全关键事件稀少的问题，本文提出基于视觉即逆图形（VIG）的2D-to-3D视频生成流水线，以域无关方式重建场景几何与关键特征。方法借助细粒度分割、编码智能体与可验证反馈及物理引擎仿真，合成可控的稀有事件。作者用FVD等宏观指标和DINOv3 patch-MMD等微观指标与零样本/微调文生视频扩散及原始VIG比较，并报告物理约束违反与下游分类器表现优于基线。</li>
+<li>💡 理由：与scen_adversarial的稀有安全关键事件生成匹配，但方法域无关且未显式约束车辆运动学，自动驾驶只是应用之一；可关注可验证反馈与物理一致性指标。</li>
+<li><a href="https://arxiv.org/pdf/2612.47764">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.47764">arXiv</a></li>
+<li>摘要：Deployment of physical AI in settings like autonomous driving, warehouse automation and surgical robotics, face safety-critical scenarios that manifest in the long-tail and are rarely encountered, yet incredibly costly when they occur. Synthesizing such rare, out-of-distribution data is one way to mitigate failure modes that arise when models meet them. Towards that end, we present a novel rare-event synthesis technique that preserves fine-grained features via a novel 2D-to-3D video generation pipeline, reconstructing scene geometry and key features in a domain-agnostic manner. Further, buildi…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.47764</code> / <code>dislike</code></li>
+</ul>
+<h3>12. <a href="https://arxiv.org/abs/2612.47804">StreetWorld: A Photorealistic Closed-Loop Simulator for Benchmarking Autonomous Driving</a></h3>
+<ul>
+<li>子方向：场景生成 / 场景数据管理、标注与后处理　|　日期：2026-12-30　|　来源：arxiv</li>
+<li>作者：Lvchang Fu, Hejiakang Cao, Futang Zhu, Yongchen Zai, Zhen Yang, Tian Xie 等</li>
+<li><strong>综合分 5.4</strong>　嵌入相关 0.71　质量 0.00　LLM: 相关6 新颖6 实验7 入门5</li>
+<li>备注: 18 pages, 14 figures, 16 tables, including supplementary material. Project page: https://zju3dv.github.io/StreetWorld/；实验关键词: closed-loop, open-source, project page</li>
+<li>📝 TL;DR：针对端到端自动驾驶策略闭环评测不足，提出StreetWorld真实感闭环街道仿真器，包含场景管理器、闭环交互框架和兼容环境接口，支持可插拔交通策略与解耦渲染器，并开源1000余个基于高斯的街道资产基准。开环实验显示仿真环境与真实世界接近，并评测10种端到端自动驾驶策略，获得对自动驾驶开发有价值的发现。</li>
+<li>💡 理由：构建闭环仿真基准与场景资产管理，服务自动驾驶策略评测，属于场景生成/仿真基础设施；但与扩散场景生成或车辆运动学约束生成无直接方法关联，更接近场景数据与评测管理，相关度中等。</li>
+<li><a href="https://arxiv.org/pdf/2612.47804">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.47804">arXiv</a></li>
+<li>摘要：This paper aims to develop a comprehensive and photorealistic street simulator for evaluating end-to-end autonomous driving policies in a closed-loop manner. Existing open-loop and pseudo-simulation benchmarks are insufficient for evaluating the long-term planning and deviation recovery capabilities of autonomous vehicles. While closed-loop benchmarks rely on crafted 3D assets, they typically lack photorealism and real-world complexity. In this paper, we propose StreetWorld, a novel closed-loop street simulator for autonomous driving evaluation designed to achieve photorealism, interactivity, …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.47804</code> / <code>dislike</code></li>
+</ul></body>
