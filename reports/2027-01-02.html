@@ -1,0 +1,157 @@
+<!doctype html><meta charset='utf-8'><title>Paper Radar 2027-01-02</title><body style='max-width:900px;margin:auto;font-family:sans-serif;line-height:1.6'><h1>📡 Paper Radar 日报 2027-01-02</h1>
+<blockquote>
+<p>来源召回：{'arxiv': 357, 'openalex': 457, '期刊:T-ITS': 0, '期刊:T-IV': 3, '期刊:RA-L': 4, '期刊:T-RO': 0, '期刊:IJRR': 2, '期刊:TVT': 0, '期刊:TCST': 3, '期刊:T-MECH': 0, '期刊:Automatica': 14, '期刊:VSD': 0, '期刊:CEP': 18, '期刊:Transportation Research Part C': 12, '期刊:COMMTR': 25, '期刊:IEEE OJCSYS': 0, '期刊:Journal of Field Robotics': 7, '期刊:IEEE Transactions on Field Robotics': 2, '期刊:Annual Reviews in Control': 1, '期刊:机械工程学报': 0, '期刊:汽车工程': 0, '期刊:中国公路学报': 0, '期刊:兵工学报': 0, '期刊:自动化学报': 0, '期刊:北京理工大学学报': 0, 'journals': 91, 'semantic_scholar': 108, 'RSS:中国公路学报': 0, 'rss': 0, 'deepseek_search': 70, 'citations': 4}　→ 去重后 619　→ 嵌入预筛 40　→ 推送 12　|　嵌入: tfidf　评分: LLM(deepseek-flash)</p>
+</blockquote>
+<p>基础检索范围：2026-12-30 至 2027-01-02。</p>
+<h2>运动规划（5）</h2>
+<h3>1. <a href="https://arxiv.org/abs/2512.20179">RESPOND: Risk-enhanced structured pattern for LLM-driven online node-level decision-making in autonomous driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：2026-12-31　|　来源：openalex, journals</li>
+<li>作者：Dan Chen, Heye Huang, Tiantian Chen, Zheng Li, Yongji Li, Yuhui Xu 等</li>
+<li><strong>综合分 7.7</strong>　嵌入相关 0.70　质量 0.51　LLM: 相关9 新颖7 实验8 入门5</li>
+<li>刊会: Communications in Transportation Research；实验关键词: highd, highway-env；作者最高 h-index: 31</li>
+<li>📝 TL;DR：针对LLM驾驶智能体以非结构化纯文本记忆导致场景检索精度低、反思效率差的问题，本文提出RESPOND框架：构建统一5×3自车中心矩阵编码空间拓扑与道路约束以检索空间风险模式，并用规则+LLM两级记忆查找在高风险时复用安全动作、低风险时适配个性化风格；模式感知反思机制从碰撞帧抽象战术修正，实现“一次碰撞即泛化”。实验在高速环境超过SOTA LLM与RL智能体且碰撞显著更少，约20个决策步即可学到运动型风格；在highD抽取的53个高风险切入场景中84.9%降低后续风险。</li>
+<li>💡 理由：直接对应plan_llm_primitive：以LLM作为驾驶决策推理器，通过结构化模式库与反思实现知识驱动记忆的增量扩展与复用，且有highD真实切入场景验证，值得精读。</li>
+<li><a href="https://arxiv.org/pdf/2512.20179">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2512.20179">arXiv</a> · <a href="https://doi.org/10.26599/commtr.2026.9640037">DOI</a></li>
+<li>摘要：Current large language models (LLMs)-based driving agents that rely on unstructured plain-text memory suffer from low-precision scene retrieval and inefficient reflection. To address this, we present a risk-enhanced structured pattern for LLM-driven online node-level decision-making in autonomous driving (RESPOND), a structured decision-making framework for LLM agents grounded in risk patterns. RESPOND constructs a unified 5 × 3 ego-centric matrix that encodes spatial topology and road constraints, enabling consistent retrieval of spatial-risk configurations. Building on this, a hybrid Rule + …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2512.20179</code> / <code>dislike</code></li>
+</ul>
+<h3>2. <a href="https://arxiv.org/abs/2604.24562">Towards lawful autonomous driving: Deriving scenario-aware driving requirements from traffic laws</a></h3>
+<ul>
+<li>子方向：运动规划 / 大模型驱动的行为基元库增量式扩展　|　日期：2026-12-31　|　来源：openalex, journals</li>
+<li>作者：Bowen Jian, Rongjie Yu, Hong Wang, Liqiang Wang, Zihang Zou</li>
+<li><strong>综合分 7.0</strong>　嵌入相关 0.60　质量 0.42　LLM: 相关8 新颖7 实验8 入门5</li>
+<li>刊会: Communications in Transportation Research；作者最高 h-index: 6</li>
+<li>📝 TL;DR：论文解决自动驾驶车辆违反交通法规、而用形式逻辑人工编写行为约束难以扩展维护的问题，尝试用大语言模型从交通法规中推导场景感知的驾驶要求。为避免LLM检索到无关条款或遗漏适用条款，方法通过编码层次语义的节点级锚点，将LLM推理接地到交通场景分类体系上。在中国交通法规与OnSite数据集(5897个场景)上，法条—场景匹配提升29.1个百分点，推导出的强制性与禁止性要求的准确率分别提升36.9与38.2个百分点；并构建了AV导航的合规层与车载实时合规监控器用于实车测试。</li>
+<li>💡 理由：以LLM为知识驱动的推理决策者，从法规中生成场景感知的驾驶要求/约束并接入AV导航与在线合规监控，与 plan_llm_primitive 的"知识驱动驾驶、LLM作为推理与决策核心"高度契合；量化增益明确，可精读其场景分类体系锚点接地与合规层接口。</li>
+<li><a href="https://arxiv.org/pdf/2604.24562">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2604.24562">arXiv</a> · <a href="https://doi.org/10.26599/commtr.2026.9640060">DOI</a></li>
+<li>摘要：Driving in compliance with traffic laws and regulations is a basic requirement for human drivers, yet autonomous vehicles (AVs) can violate these requirements in diverse real-world scenarios. To encode law compliance into AV systems, conventional approaches use formal logic languages to explicitly specify behavioral constraints, but this process is labor-intensive, hard to scale, and costly to maintain. With recent advances in artificial intelligence, it is promising to leverage large language models (LLMs) to derive legal requirements from traffic laws and regulations. However, without explic…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2604.24562</code> / <code>dislike</code></li>
+</ul>
+<h3>3. <a href="https://arxiv.org/abs/2601.01762">AlignDrive: Aligned Lateral-Longitudinal Planning for End-to-End Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 视觉语言大模型-场景行为映射　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 5.2</strong>　嵌入相关 0.48　质量 0.05　LLM: 相关6 新颖6 实验7 入门6</li>
+<li>实验关键词: bench2drive, project page；作者最高 h-index: 13</li>
+<li>📝 TL;DR：本文针对端到端自动驾驶中横向与纵向规划并行、速度决策与路径上智能体行为缺乏显式耦合的问题，提出级联式规划框架：以锚点回归方式让纵向预测以横向行驶路径为条件，并将纵向规划重写为沿路径的一维位移预测；同时在数据侧引入规划导向增强，通过程序化插入智能体并重标注纵向目标来模拟稀有安全关键事件。在 Bench2Drive 上取得 89.07 驾驶分数与 73.18% 成功率的最优结果，并在 Fail2Drive 上验证了对边缘情形的泛化。</li>
+<li>💡 理由：属于端到端自动驾驶场景到轨迹规划的范畴，与“驾驶场景→行为/轨迹”子方向接口吻合，但不涉及视觉语言大模型或场景语义推理，故相关度中等；创新点在于纵横解耦到条件化的纵向推理与安全关键数据增强，Bench2Drive/Fail2Drive 量化结果充分。</li>
+<li><a href="https://arxiv.org/pdf/2601.01762">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2601.01762">arXiv</a></li>
+<li>摘要：arXiv:2601.01762v6 (cs)
+[Submitted on 5 Jan 2026 (v1), last revised 29 Dec 2026 (this version, v6)]
+Title:AlignDrive: Aligned Lateral-Longitudinal Planning for End-to-End Autonomous Driving
+Aligned Lateral-Longitudinal Planning for End-to-End Autonomous Driving, by Yanhao Wu and Haoyang Zhang and Fei He and Rui Wu and Yanhu Shan and Congpei Qiu and Liang Gao and Wei Ke and Tong Zhang
+Abstract:Practical autonomous driving requires models that generalize by reasoning through spatial-temporal possibilities to exclude unsafe outcomes. While state-of-the-art (SOTA) methods use parallel planning arc…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2601.01762</code> / <code>dislike</code></li>
+</ul>
+<h3>4. <a href="https://doi.org/10.3390/robotics0004799091">Terrain-Aware Motion Planning and Control of Wheeled and Tracked Unmanned Ground Vehicles: A Systematic Review of Kinematics, Dynamics and Traction</a></h3>
+<ul>
+<li>子方向：运动规划 / 基元的扩展与选择 + DMP 算法　|　日期：2026-12-30　|　来源：openalex</li>
+<li>作者：Ionica Oncioiu, Ana Maria Ifrim, Catalin ionut Silvestru</li>
+<li><strong>综合分 4.4</strong>　嵌入相关 0.79　质量 0.00</li>
+<li>📝 TL;DR：（启发式）基元的扩展与选择 + DMP 算法：Physical models of vehicle–terrain interaction are widely</li>
+<li>💡 理由：与「基元的扩展与选择 + DMP 算法」的兴趣画像最接近。未调用大模型，相关度来自嵌入预筛。</li>
+<li><a href="https://www.mdpi.com/2218-6581/16/1/13/pdf">PDF</a> · <a href="https://doi.org/10.3390/robotics0004799091">DOI</a></li>
+<li>摘要：Physical models of vehicle–terrain interaction are widely used for unmanned ground vehicles (UGVs), yet evidence regarding their operational integration into motion planning and control remains fragmented across the literature. We conducted a two-tier systematic review registered on OSF (DOI 10.17605/OSF.IO/A2Y4X) and reported according to PRISMA 2020. Web of Science and IEEE Xplore were searched on 29 November 2026 for studies published from 2015, followed by forward and backward citation searching. In total, 1371 studies formed an abstract-level evidence map (Tier 1). Full texts of 278 journ…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.3390/robotics0004799091</code> / <code>dislike</code></li>
+</ul>
+<h3>5. <a href="https://doi.org/10.3390/sym0004721722">A Quantitative Survey of Motion Forecasting in Autonomous Driving</a></h3>
+<ul>
+<li>子方向：运动规划 / 基元的扩展与选择 + DMP 算法　|　日期：2026-12-29　|　来源：semantic_scholar</li>
+<li>作者：Mario Resino, Abdulla Al-Kaff, Fernando García</li>
+<li><strong>综合分 4.1</strong>　嵌入相关 0.72　质量 0.06</li>
+<li>作者最高 h-index: 15</li>
+<li>📝 TL;DR：（启发式）基元的扩展与选择 + DMP 算法：Anticipating the future trajectories of vehicles, pedestr</li>
+<li>💡 理由：与「基元的扩展与选择 + DMP 算法」的兴趣画像最接近。未调用大模型，相关度来自嵌入预筛。</li>
+<li><a href="https://www.mdpi.com/2073-8994/19/1/39/pdf">PDF</a> · <a href="https://doi.org/10.3390/sym0004721722">DOI</a></li>
+<li>摘要：Anticipating the future trajectories of vehicles, pedestrians, and other traffic agents is essential for safe autonomous driving. Motion forecasting has evolved rapidly, driven by large-scale benchmarks, probabilistic evaluation metrics and advances in model architectures, making general trends difficult to track across the literature. This survey addresses this gap through a statistical, data-driven review of over one hundred motion forecasting papers for autonomous driving published between 2022 and 2026. We quantify the evolution of the field along four axes: input representations and featu…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.3390/sym0004721722</code> / <code>dislike</code></li>
+</ul>
+<h2>运动控制（4）</h2>
+<h3>6. <a href="https://doi.org/10.3390/act0004775948">Feedforward+LTV-MPC for Energy-Efficient Autonomous Racing Vehicle with State-of-Charge Management</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-30　|　来源：openalex</li>
+<li>作者：Zahra Zamanian, Laurent Dewasme, Daniel Ferreira Coutinho, François Vallée, Alain Vande Wouwer</li>
+<li><strong>综合分 6.6</strong>　嵌入相关 0.52　质量 0.00　LLM: 相关9 新颖7 实验8 入门5</li>
+<li>📝 TL;DR：针对电动自动驾驶赛车在轨迹跟踪、竞速性能与电池能耗之间的权衡，提出前馈辅助的线性时变模型预测控制（LTV-MPC）框架。离线非线性MPC生成名义轨迹与前馈指令，在线LTV-MPC结合扩展卡尔曼滤波状态估计求解约束反馈修正；并比较传统跟踪型与经济型目标，后者纳入赛道进度、剩余电池能量和荷电状态。在配备树莓派4的小型自动驾驶车辆上完成15圈连续实验，经济型相比传统型缩短完赛时间6.06%、降低推进能耗10.97%，同时保持更高SOC但牺牲部分跟踪精度；二次规划求解时间低于采样周期，支持嵌入式部署。</li>
+<li>💡 理由：匹配ctrl_mpc：面向自动驾驶赛车路径跟踪与运动控制，给出MPC经济型目标、嵌入式实时性验证及量化能耗与跟踪折中结果，值得精读。</li>
+<li><a href="https://www.mdpi.com/2076-0825/16/1/28/pdf">PDF</a> · <a href="https://doi.org/10.3390/act0004775948">DOI</a></li>
+<li>摘要：Balancing trajectory-tracking accuracy, racing performance, and battery energy consumption is a challenging control problem in autonomous electric racing. This paper proposes a feedforward-assisted linear time-varying model predictive control (LTV-MPC) framework for a battery-powered autonomous racing vehicle. An offline nonlinear model predictive controller generates the nominal trajectory and corresponding feedforward commands, while an online LTV-MPC computes constrained feedback corrections using state estimates from an extended Kalman filter. Two control formulations are investigated: a c…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.3390/act0004775948</code> / <code>dislike</code></li>
+</ul>
+<h3>7. <a href="https://doi.org/10.3390/vehicles0004705816">A Neural-Network-Based Model-Predictive Path-Tracking Controller with Fuzzy Speed Supervision for Automated Vehicles on Low-Friction Roads</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-29　|　来源：semantic_scholar</li>
+<li>作者：Yi-Kai Hu, S. Rajendran, Morteza Soleimani</li>
+<li><strong>综合分 6.3</strong>　嵌入相关 0.46　质量 0.02　LLM: 相关9 新颖6 实验7 入门5</li>
+<li>作者最高 h-index: 5</li>
+<li>📝 TL;DR：本文针对自动车辆在低附着路面路径跟踪精度下降且无法在线测量路面附着系数的问题，一种可解释模糊监督层用于神经网络模型预测控制器（NN-MPC）。先在 ISO 3888-1 双移线路径上比较 NMPC、NN-MPC 与行为模仿 MPC，NN-MPC 在精度与计算时间之间取得最佳平衡；再用零阶 Takagi–Sugeno 监督器，根据两个跟踪误差调整限幅限速参考，并用自适应调度器调整 QP 输出跟踪权重。μ=0.40 静态低附着工况下空间 RMSE 降低 38.55%、峰值横向误差降低 49.65%，平均车速代价仅 0.78%；干燥路面 RMSE 降低 18.</li>
+<li>💡 理由：聚焦自动车辆路径跟踪的 NN-MPC 设计、实时性与模糊监督调参，属于 MPC 与车辆控制器部署方向；含明确基准对比与量化提升，可复现性较强。</li>
+<li><a href="https://www.mdpi.com/2624-8921/9/1/14/pdf">PDF</a> · <a href="https://doi.org/10.3390/vehicles0004705816">DOI</a></li>
+<li>摘要：The path-tracking accuracy of an automated vehicle degrades when road friction drops, yet production sensors cannot measure the friction coefficient directly. This paper develops and validates an explainable fuzzy supervisory layer for a neural-network model-predictive controller (NN-MPC) that improves accuracy without online friction estimation. Three model predictive control (MPC) variants are benchmarked over the ISO 3888-1 double-lane-change centreline: a nonlinear MPC (NMPC), the NN-MPC and a behaviour-imitation MPC (BI-MPC). The NN-MPC gives the best accuracy–call-time balance: it is fas…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.3390/vehicles0004705816</code> / <code>dislike</code></li>
+</ul>
+<h3>8. <a href="https://arxiv.org/abs/2603.28965">Koopman Operator Framework for Modeling and Control of Off‐Road Vehicle on Deformable Terrain</a></h3>
+<ul>
+<li>子方向：运动控制 / 轨迹特征聚类与动力学参量学习　|　日期：2026-12-30　|　来源：openalex</li>
+<li>作者：Kartik Loya, Phanindra Tallapragada</li>
+<li><strong>综合分 5.5</strong>　嵌入相关 0.98　质量 0.07</li>
+<li>作者最高 h-index: 18</li>
+<li>📝 TL;DR：（启发式）轨迹特征聚类与动力学参量学习：This work presents a hybrid physics‐informed and data‐driven</li>
+<li>💡 理由：与「轨迹特征聚类与动力学参量学习」的兴趣画像最接近。未调用大模型，相关度来自嵌入预筛。</li>
+<li><a href="https://arxiv.org/pdf/2603.28965">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2603.28965">arXiv</a> · <a href="https://doi.org/10.1002/javs.70002">DOI</a></li>
+<li>摘要：This work presents a hybrid physics‐informed and data‐driven modeling framework for predictive control of autonomous off‐road vehicles operating on deformable terrain. Traditional high‐fidelity terramechanics models are often too computationally demanding to be directly used in control design. Modern Koopman operator methods can be used to represent the complex terramechanics and vehicle dynamics in a linear form. We develop a framework whereby a Koopman linear system can be constructed using data from simulations of a vehicle moving on deformable terrain. For vehicle simulations, the deformab…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2603.28965</code> / <code>dislike</code></li>
+</ul>
+<h3>9. <a href="https://doi.org/10.26599/commtr.2026.9640073">Safe and interpretable vehicle platoon control via physics-enhanced residual learning</a></h3>
+<ul>
+<li>子方向：运动控制 / MPC 与车辆控制器部署　|　日期：2026-12-31　|　来源：openalex, journals</li>
+<li>作者：Haigen Min, Zihao Mao, Xia Wu, Ruichen Zhang, Ye Li, Xiangmo Zhao 等</li>
+<li><strong>综合分 5.5</strong>　嵌入相关 0.45　质量 0.42　LLM: 相关6 新颖5 实验7 入门4</li>
+<li>刊会: Communications in Transportation Research；作者最高 h-index: 32</li>
+<li>📝 TL;DR：针对车辆队列控制在物理可解释性、安全约束与非线性补偿间的平衡，本文提出物理增强残差学习框架，以分布式 MPC 为基线并用 TD3 学习残差补偿。引入基于残差幅值的动作正则化抑制残差饱和，结合安全边界约束与双软滤波的时空平滑切换策略，限制强化学习控制权限以避免违反合理驾驶约束与突变。四类场景实验显示，收敛快且安全性与效率优于 MPC、PPO 与 TD3，iTTC 相对 PPO 降低 20.3%，舒适性相比 TD3 提升逾 60%，并保持队列稳定性。</li>
+<li>💡 理由：核心是 DMPC 与强化学习残差结合的队列控制，与 MPC/车辆控制器部署子方向部分匹配；但研究对象为车辆编队而非单车运动规划，且残差学习部分已超出纯 MPC 范畴，精读价值集中在安全约束与滤波设计。</li>
+<li><a href="https://www.sciopen.com/local/article_pdf/10.26599/COMMTR.2026.9640073.pdf">PDF</a> · <a href="https://doi.org/10.26599/commtr.2026.9640073">DOI</a></li>
+<li>摘要：Vehicle platoon control in complex dynamic environments necessitates a rigorous balance between physical interpretability, safety constraints, and nonlinear compensation. This study presents a physics-enhanced residual learning (PERL) framework that hierarchically integrates distributed model predictive control (DMPC) with the twin delayed deep deterministic policy gradient (TD3) algorithm. To address the pathological residual action saturation, we propose a residual-magnitude-based action regularization mechanism. This mechanism penalizes large-amplitude residuals to stabilize the policy upda…</li>
+<li>反馈：<code>python -m paper_radar feedback like doi:10.26599/commtr.2026.9640073</code> / <code>dislike</code></li>
+</ul>
+<h2>场景生成（3）</h2>
+<h3>10. <a href="https://arxiv.org/abs/2612.48156">DriveROM: Controllable Autoregressive Driving Video Generation with Read-Only Memory</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：2026-12-30　|　来源：arxiv, openalex, deepseek_search</li>
+<li>作者：Jiaxin Wei, Jiancheng Wang, Xiong Wei, Boni Hu, Haoming Huang, Dongzhuo Wang 等</li>
+<li><strong>综合分 5.5</strong>　嵌入相关 0.61　质量 0.07　LLM: 相关6 新颖7 实验7 入门6</li>
+<li>实验关键词: closed-loop, github.com；作者最高 h-index: 20</li>
+<li>📝 TL;DR：针对闭环仿真需要与规划机动相匹配的及时视觉反馈，论文研究以记录日志为条件的驾驶视频生成，作为仿真渲染组件：给定初始帧、带位姿的日志视频与查询轨迹，模型自回归生成指定视角的场景。方法将相机位姿信号在两尺度注入生成器(绝对外参与相对自车运动增量规范化到共享坐标帧)，以非对称注意力保证日志到目标帧的单向信息流，并把该非对称性延伸至KV缓存实现4步逐帧自回归展开。在真实驾驶视频上，DriveROM在PSNR与轨迹精度上均为最优，感知质量具竞争力；量化协议测量同场景轨迹延续，并辅以偏离记录路径的定性轨迹查询。</li>
+<li>💡 理由：属于生成式仿真/渲染组件，与 scen_diffusion 中"生成模型用于交通仿真与场景展开"相关，但并非多智能体轨迹分布生成，而是日志条件下的轨迹条件视频渲染，故相关度中等；可精读其位姿条件注入与KV缓存设计。</li>
+<li><a href="https://arxiv.org/pdf/2612.48156">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2612.48156">arXiv</a> · <a href="https://doi.org/10.48550/arxiv.2612.48156">DOI</a> · <a href="https://github.com/ZYT-AIM/DriveROM">代码</a></li>
+<li>摘要：Closed-loop simulation requires timely visual feedback for planned maneuvers, whereas a recorded driving log can only provide a specific viewpoint. Therefore, we study log-conditioned driving video generation as a rendering component. Given an initial frame, a posed log video, and a query trajectory, a model should be able to autoregressively generate the recorded place from the requested viewpoints. Most existing video generators either imagine a plausible scene, or re-render a source video from explicitly reconstructed geometry. In this work, we present DriveROM, which treats the recording a…</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2612.48156</code> / <code>dislike</code></li>
+</ul>
+<h3>11. <a href="https://arxiv.org/abs/2611.36881">WorldOcc: Real-Time Counterfactual Simulation in 3D Occupancy for Autonomous Driving - New user registration has reopened following a security incident that has been resolved</a></h3>
+<ul>
+<li>子方向：场景生成 / 车辆运动学约束的场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 4.1</strong>　嵌入相关 0.48　质量 0.09</li>
+<li>实验关键词: carla, bench2drive, metadrive；作者最高 h-index: 24</li>
+<li>📝 TL;DR：（启发式）车辆运动学约束的场景生成：WorldOcc: Real-Time Counterfactual Simulation in 3D Occupancy</li>
+<li>💡 理由：与「车辆运动学约束的场景生成」的兴趣画像最接近。实验线索：carla、bench2drive、metadrive</li>
+<li><a href="https://arxiv.org/pdf/2611.36881">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2611.36881">arXiv</a></li>
+<li>摘要：WorldOcc: Real-Time Counterfactual Simulation in 3D Occupancy for Autonomous Driving
+ recorded occupancy logs remain fixed to the original ego trajectory and cannot support counterfactual interaction. We introduce WorldOcc, a real-time 3D semantic occupancy simulator built on a policy-scene disentangled architecture. By decoupling static world geometry and non-planar terrain from dynamic actors, WorldOcc synthesizes counterfactual 3D occupancy observations under arbitrary ego and traffic motions through analytic rigid-body updates and view-consistent visibility modeling. We further prove that …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2611.36881</code> / <code>dislike</code></li>
+</ul>
+<h3>12. <a href="https://arxiv.org/abs/2606.06219">PACE: Self-Evolving End-to-End Trajectory Planning via Certified Positive Exploration and Stable Distribution Learning - Thank you for making 35 years of open science possible</a></h3>
+<ul>
+<li>子方向：场景生成 / 基于扩散模型的动态场景生成　|　日期：　|　来源：deepseek_search</li>
+<li>作者：</li>
+<li><strong>综合分 2.7</strong>　嵌入相关 0.48　质量 0.03</li>
+<li>作者最高 h-index: 6</li>
+<li>📝 TL;DR：（启发式）基于扩散模型的动态场景生成：PACE: Self-Evolving End-to-End Trajectory Planning via Certif</li>
+<li>💡 理由：与「基于扩散模型的动态场景生成」的兴趣画像最接近。未调用大模型，相关度来自嵌入预筛。</li>
+<li><a href="https://arxiv.org/pdf/2606.06219">PDF (arXiv preprint)</a> · <a href="https://arxiv.org/abs/2606.06219">arXiv</a></li>
+<li>探索位：这条不是纯按分数挤进来的，用来补一个还没被代表的方向</li>
+<li>摘要：PACE: Self-Evolving End-to-End Trajectory Planning via Certified Positive Exploration and Stable Distribution Learning
+In real-world driving, several maneuvers can safely handle the same scene, yet a driving log records only one human trajectory. We present PACE (Positive-Anchored Certified Evolution), an end-to-end planning framework in which a generative planner iteratively explores beyond the logged demonstration to expand its own supervision. Offline, planner-generated proposals are checked in simulation and filtered for geometric smoothness before entering a scene-specific positive pool, …</li>
+<li>反馈：<code>python -m paper_radar feedback like arxiv:2606.06219</code> / <code>dislike</code></li>
+</ul></body>
